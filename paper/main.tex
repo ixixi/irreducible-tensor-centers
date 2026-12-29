@@ -164,8 +164,8 @@ different types of maximizers.
 \begin{theorem}[Largest dimension of the closure]\label{thm:dimension}
 Let $K$ be infinite, $d\ge3$ and $n_i\ge2$ for all $i$.
 Among irreducible $S$ satisfying \eqref{eq:B}, the maximum of
-$\delta(S)$ is $M_0$, both with and without the requirement
-that $S$ have no center.
+$\delta(S)$ is $M_0$. The maximum remains $M_0$ if we exclude
+families with a center.
 \begin{itemize}
 \item For a family without a center, equality holds exactly when
 $\rho\le2$, $h=M_0$ and $\overline S$ is its affine hull.
@@ -1381,7 +1381,8 @@ three entries on the right vanish.
 \begin{theorem}\label{thm:large-low}
 Suppose $K$ is infinite, $\rho\le2$ and $h>B_0$. Then
 $W\subseteq\mathcal T(v)$ for some $v$. If $h=T$ the inclusion
-is an equality. The strict threshold is optimal for every format.
+is an equality. In every format there is a space of dimension
+$B_0$ with $\rho\le2$ that lies in no Segre tangent space.
 \end{theorem}
 
 It remains to prove the inclusion. Equality then follows from
@@ -1812,7 +1813,8 @@ by Lemma~\ref{lem:matching}. Its proof uses only this cut and
 allows one-dimensional factors.
 
 One whole projection still has size four.
-Indeed every row meets column $00$ and every column meets row $00$.
+Before any deletion, every row meets column $00$ and every
+column meets row $00$.
 To lose both a row and a column by deleting one cell would require
 that cell to be $(00,00)$, whose row and column have other cells.
 Thus one side has support dimension at least four, hence four
@@ -2081,9 +2083,9 @@ Theorem~\ref{thm:centers} implies that all four axes are active.
 
 Finally the directions include the unit at the all-zero word
 and the four units indexed by a single $1$. Fix any permutation
-of the axes and choose the single $1$ that moves to axis three.
-The corresponding unit and the all-zero word's unit have the
-same left factor on $12\mid34$. After any changes of bases their
+of the axes. After the permutation, take the units indexed by
+$0000$ and $0010$. They have the same left factor on $12\mid34$.
+After any changes of bases their
 images $Z,H$ still have a common left factor and are independent.
 Translation has no effect on directions. Thus
 $Z_{ab}H_{cd}=Z_{cb}H_{ad}$ for all indices. In a subfamily
@@ -2166,9 +2168,10 @@ the block by Lemma~\ref{lem:split-support}, applied on both sides,
 and have the form $u\otimes P$. In the original small factors
 this means that the slice at letter $a$ of the large factor is
 $u_a A P B\ts$ with $A,B$ the two embeddings, apart from the
-fixed vectors. For $u\ne0$ reading a nonzero slice shows that
-the rank across the first small factor is $\rk P$. If every such
-$P$ were singular, all residuals would be simple.
+fixed vectors. If $u\ne0$, choose $a$ with $u_a\ne0$. This slice has
+rank $\rk P$, even when $P=0$. All other slices are multiples of
+it, so the rank across the first small factor is $\rk P$.
+If every such $P$ were singular, all residuals would be simple.
 
 Conversely, for the three-factor description the difference of
 two points has rank at most two across the large factor. The
