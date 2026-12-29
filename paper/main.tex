@@ -1,0 +1,2504 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor,tikz,booktabs,needspace,float}
+\definecolor{ink}{HTML}{16476B}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+
+\newcommand{\PaperTitle}{Common Centers and Extremal Spans of Irreducible Tensor Families}
+\newcommand{\VersionDate}{29 December 2026}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
+\title{\bfseries\fontsize{18.5}{22}\selectfont Common Centers and Extremal Spans\\of Irreducible Tensor Families}
+\author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
+\date{Preprint \enspace$\cdot$\enspace \VersionDate}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[1]
+\AddToHook{env/lemma/before}{\Needspace{6\baselineskip}}
+\AddToHook{env/theorem/before}{\Needspace{8\baselineskip}}
+\AddToHook{env/proposition/before}{\Needspace{6\baselineskip}}
+\AddToHook{env/corollary/before}{\Needspace{7\baselineskip}}
+
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Col}{col}
+\newcommand{\ts}{^{\mathsf T}}
+\newcommand{\Mat}{\mathrm M_2(K)}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\raggedbottom
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+Let $S$ be a Zariski irreducible family of tensors over a field.
+Suppose every flattening of every pairwise difference has rank
+at most two. We ask when one translation makes all members simple.
+Call a factor active if the space of directions $W=\Span(S-S)$
+has support dimension at least two there. With at least five active
+factors, a center exists exactly when some flattening of some
+direction has rank at least three. With three or more active
+factors, a center, if it exists, is unique. Three general points
+recover it by linear equations on any one active singleton cut.
+
+Over an infinite field, for $d\ge3$ factors of dimensions $n_i\ge2$,
+put $T=1+\sum_i(n_i-1)$ and $N=\max_i n_i$. Among families
+without a center the largest dimension of $W$ is
+$\max\{T,4N,9\,\mathbf1_{d\ge4}\}$, whereas the largest dimension
+of the Zariski closure is $\max\{T,2N,8\}$. We classify the extremal
+affine hulls. In the four-active-factor case without a center and
+with a direction of flattening rank at least three, affine dimension
+at least eight forces containment in a normalized quadratic model.
+An example in dimension seven shows the threshold is sharp.
+\end{abstract}
+
+\section{From differences to a common center}\label{sec:intro}
+
+Suppose that observations have the form $x=D+t_x$, with a fixed
+tensor $D$ and a simple tensor $t_x$ depending on the observation.
+Taking a difference removes $D$. Every flattening of $x-y=t_x-t_y$
+is then a difference of two matrices of rank at most one, so has
+rank at most two. In the converse problem we
+are given just these rank bounds. Can they force one value of $D$
+to work for all observations and all cuts at once?
+
+Fix a field $K$ and finite-dimensional spaces $V_i$ indexed by a
+finite set $L$ of $d$ axes. Write $n_i=\dim V_i$ and
+$V=\bigotimes_{i\in L}V_i$. A \emph{simple} tensor is a scalar
+multiple of a product of vectors, with zero allowed.
+A \emph{center} of a nonempty set $S\subseteq V$ is a tensor $D\in V$
+such that $x-D$ is simple for every $x\in S$. We do not require $D\in S$.
+
+For $I\subseteq L$, write $F_I(x)$ for the matrix with row indices on
+$I$ and column indices on $I^c$, and put $r_I(x)=\rk F_I(x)$. The
+two trivial cuts have rank at most one, so we can include them in
+the condition
+\begin{equation*}\tag{B}\label{eq:B}
+  r_I(x-y)\le2\qquad(x,y\in S,\ I\subseteq L).
+\end{equation*}
+The space of directions of the affine hull is
+\[
+ W=\Span_K(S-S),\qquad h=\dim W,\qquad
+ \rho=\max_{I\subseteq L,\,w\in W} r_I(w).
+\]
+We call $I\mid I^c$ a \emph{detecting cut} if $r_I(w)\ge3$ for
+some $w\in W$. Under \eqref{eq:B} such a witness must come from
+taking linear combinations. The distinction matters even for the
+extremal examples in Section~\ref{sec:attain}.
+
+Let $U_I$ be the span of all columns of $F_I(w)$ for $w\in W$,
+and put $s_I=\dim U_I$. Thus $U_I$ is the space of contractions
+of directions onto $I$, including their linear combinations.
+We abbreviate $s_{\{i\}}$ to $s_i$. An axis is \emph{active} if
+$s_i\ge2$. Let $e$ count the active axes and call the list of their
+$s_i$, up to permutation, the \emph{effective dimensions}.
+Irreducibility throughout the paper is for the Zariski topology on
+$K$-points. We require $S$ to be nonempty and allow it to be nonclosed.
+
+\begin{theorem}[Common centers]\label{thm:centers}
+Let $S$ be irreducible and satisfy \eqref{eq:B}. Suppose $\rho\ge3$.
+If $S$ has no center, its effective dimensions belong to the list
+\[
+    (3,3),\qquad (2,2,m)\quad(m\ge3),\qquad (2,2,2,2).
+\]
+In particular, if $e\ge5$ there is a unique center.
+\end{theorem}
+
+Among the families in the theorem that have no center, all three
+formats occur over every infinite field, with respective maxima
+$9,4m,9$ for $h$
+(Sections~\ref{sec:delete}, \ref{sec:four} and~\ref{sec:attain}).
+For $e\ge5$ the existence of a center conversely forces
+$\rho\ge3$. One can test a linear combination of two differences
+with a common base point on any fixed cut with at least two
+active axes on each side
+(Theorem~\ref{thm:detect}). For $e\ge3$, irreducibility
+alone ensures that any center is unique. Three general points
+then recover it by linear equations on any one active singleton
+cut (Theorem~\ref{thm:recover}). For arbitrary sets, the condition
+$\rho\ge3$ by itself still guarantees uniqueness if a center exists
+(Proposition~\ref{prop:unique}).
+
+\paragraph{Two dimensions.}
+We compare $h$, the dimension of the affine hull, with
+\[
+    \delta(S)=\dim_{\mathrm{Krull}}\bigl(K[V]/I_K(S)\bigr),
+\]
+where $K[V]$ is the polynomial ring in the ambient coordinates and
+$I_K(S)$ consists of the polynomials vanishing on $S$. Thus
+$\delta$ measures the dimension of the Zariski closure.
+For the two extremal questions take $d\ge3$ and $n_i\ge2$ and set
+\[
+ N=\max_i n_i,\qquad T=1+\sum_i(n_i-1),\qquad
+ B_0=\max\{2N,8\},\qquad M_0=\max\{T,B_0\}.
+\]
+
+\begin{theorem}[Largest affine span]\label{thm:affine}
+Let $K$ be infinite, $d\ge3$ and $n_i\ge2$ for all $i$.
+Among irreducible $S$ satisfying \eqref{eq:B} without a center,
+the maximum of $h$ is
+\begin{equation}\label{eq:cap}
+   M=\max\{T,\,4N,\,9\,\mathbf1_{d\ge4}\}.
+\end{equation}
+\end{theorem}
+
+The upper bound is valid over every field. Over an infinite field
+Theorem~\ref{thm:equality} describes all extremal affine hulls and
+the conditions on the family inside each. The three constructions are
+a Segre tangent space, the cone of matrices of rank at most one in
+an $N$-by-four block, and a quadratic model on four binary factors. In the three-factor binary case the
+extremal hull is the whole space. Ties between terms can give
+different types of maximizers.
+
+\begin{theorem}[Largest dimension of the closure]\label{thm:dimension}
+Let $K$ be infinite, $d\ge3$ and $n_i\ge2$ for all $i$.
+Among irreducible $S$ satisfying \eqref{eq:B}, the maximum of
+$\delta(S)$ is $M_0$, both with and without the requirement
+that $S$ have no center.
+\begin{itemize}
+\item For a family without a center, equality holds exactly when
+$\rho\le2$, $h=M_0$ and $\overline S$ is its affine hull.
+\item For a family with center $D$, equality holds exactly when
+$T=M_0$ and $\overline S=D+\Sigma$, where $\Sigma$ is the cone
+of simple tensors.
+\end{itemize}
+\end{theorem}
+
+For example, with four binary factors the largest affine dimension
+without a center is nine. The full quadratic model attaining it
+has dimension three. A full block on three binary axes attains the
+largest closure dimension, eight. Table~\ref{tab:model-dim} compares
+the main examples. Over finite fields an irreducible set of
+points is a singleton, so the questions about attainment without
+a center require infinite fields.
+
+\paragraph{Related questions.}
+For each individual difference, the tests in \eqref{eq:B} are
+determinantal equations. Over $\mathbb C$, Landsberg and
+Manivel~\cite[Theorem~5.1]{LM} describe the secant variety of the
+Segre variety set-theoretically by the $3\times3$ minors of
+flattenings. In characteristic zero the Segre case of
+Raicu~\cite[Theorem~4.1 and Corollary~4.2]{Raicu} gives ideal generators when the
+factor dimensions are at least two. We use the matrix rank tests
+directly throughout, without imposing a bound on ordinary tensor
+rank or using a secant variety description in positive characteristic.
+For $d\ge4$ and $n_i\ge2$, the universal lists of cuts that suffice
+to check these tests over any field were characterized
+in~\cite[Theorem~1.1 and Lemma~2.1]{Tests}. We assume the outcome
+for every difference and ask for one translation that works on all cuts.
+
+A single cut leads to a classical incidence problem. For matrices
+$X,Y:K^p\to K^q$, denote their graphs by $\Gamma_X,\Gamma_Y$.
+Projection onto $K^p$ identifies $\Gamma_X\cap\Gamma_Y$ with
+$\ker(X-Y)$. Rank--nullity gives
+\begin{equation*}\tag{G}\label{eq:graph}
+   \dim(\Gamma_X\cap\Gamma_Y)+\rk(X-Y)=p.
+\end{equation*}
+For $p,q\ge3$, the rank bound on differences thus asks that the
+projectivized graphs, $k$-planes in $\mathbb P^n$ with $k=p-1$
+and $n=p+q-1$, meet pairwise in dimension at least $k-2$.
+Over $\mathbb C$, Morin's classification as proved by Coskun and
+Riedl~\cite[Theorems~4.1 and~5.1]{CR} gives six types of maximal
+irreducible families of such planes for $k=2$, $n\ge5$ and for
+$k\ge3$, $n>k+2$. They treat locally closed families in the
+Grassmannian and discuss containment in maximal families
+\cite[Definitions~2.1 and~2.4, Remarks~2.5,~4.19 and~5.4]{CR}.
+We prove the matrix alternative in Lemma~\ref{lem:matrix-family}
+directly over any field before comparing different cuts. This
+keeps track of the affine chart, since a matrix center must
+give a graph in the chosen coordinates.
+
+A related extremal problem over finite fields maximizes the number
+of points in a family without a center~\cite[Theorem~1.3]{Block}.
+There the differences have ordinary tensor rank at most two and
+the nonsimple residuals from a fixed origin lie in a common
+two-by-two block. Here we measure affine and closure dimensions
+under the flattening bounds alone and assume irreducibility.
+
+\paragraph{Plan of proof.}
+A detecting cut gives a matrix problem. Either it has a matrix
+center or both direction supports have dimension three.
+In both cases Section~\ref{sec:delete} gives a deletion rule
+when there is no tensor center. On either side, removing any
+active axis leaves support dimension at most two on the remaining
+axes of that side. This explains the short list of formats.
+
+Two further arguments control the size and shape of the family.
+On four active axes, crossing a cut converts a product of vectors
+into a Kronecker product of matrices. Its minors force a polar
+identity and a bound of nine on $h$. At $h\ge8$ a change of cut
+gives a full support, making the polar identity rigid enough to
+force one model (Theorem~\ref{thm:four-rigid}). When no cut
+detects, we instead count leading words in $W$ and recover a
+single Segre tangent space containing $W$ if $h>B_0$
+(Theorem~\ref{thm:large-low}). The thresholds eight and $B_0$
+are both sharp over infinite fields. The proof of
+Theorem~\ref{thm:dimension} returns to a single detecting cut
+and shows why it cannot maximize $\delta$ without a center.
+We have formalized the results in Lean~4.
+
+\section{Linear and Zariski preliminaries}\label{sec:prelim}
+
+Choose a basis of each $V_i$ numbered from zero. An index of a tensor
+is a word $a=(a_i)_{i\in L}$ with $0\le a_i<n_i$.
+Write $C_I(t)=\Col F_I(t)$ for the column space of a single tensor.
+Slicing a vector on $I$ onto $J\subseteq I$ means fixing the letters
+on $I\setminus J$. We use the same terminology for matrices on a
+smaller set of axes.
+
+\begin{lemma}\label{lem:base}
+For $x_0\in S$, one has $W=\Span_K\{x-x_0:x\in S\}$.
+Translation preserves $W$ and \eqref{eq:B}, and translates the centers
+by the same amount. If $W=0$, then $x_0$ is a center.
+\end{lemma}
+\begin{proof}
+Every generator on the right is a difference, and
+$x-y=(x-x_0)-(y-x_0)$. Translation cancels in every difference,
+including $x-D$ if we translate $D$ as well.
+When $W=0$ all points equal $x_0$.
+\end{proof}
+
+\begin{lemma}\label{lem:rank}
+A matrix has rank at most $k$ if and only if all its minors of order
+$k+1$ vanish. In particular this rank bound is Zariski closed for
+matrices whose entries are polynomial functions.
+\end{lemma}
+\begin{proof}
+A nonsingular square submatrix gives the corresponding lower bound
+on rank. Conversely, choose $k+1$ independent columns if the rank
+is larger than $k$. The resulting matrix has $k+1$ independent rows
+by equality of row and column rank. Restrict to them.
+\end{proof}
+
+\begin{lemma}\label{lem:simple}
+A tensor is simple if and only if its rank is at most one on each
+singleton cut, equivalently on every cut. If the rank is at most one
+for $J\subseteq I$ and for $I$, then it is at most one for $I\setminus J$.
+\end{lemma}
+\begin{proof}
+For a word $a$ let $a[I:b]$ agree with $b$ on $I$ and with $a$
+elsewhere. The rank-one condition allowing zero is exactly
+\[
+    t(a)t(b)=t(a[I:b])t(b[I:a]) \qquad\text{for all }a,b,
+\]
+by Lemma~\ref{lem:rank}. Exchanging $I$ and then $J$ proves the
+assertion about $I\setminus J$. For $t\ne0$, take $t(a)\ne0$ and
+apply the singleton exchanges successively to obtain
+\[
+   t(b)=t(a)\prod_{i\in L}\frac{t(a[\{i\}:b])}{t(a)} .
+\]
+Conversely every product, including zero, satisfies every exchange.
+\end{proof}
+
+\begin{lemma}\label{lem:irred}
+Two nonempty relative principal opens in an irreducible set meet.
+This property, together with nonemptiness, characterizes
+irreducibility. Nonempty relative open subsets, polynomial images,
+images under rational formulas defined with nonvanishing denominators,
+and products of irreducible sets are irreducible. Affine space over
+an infinite field is irreducible. A finite irreducible set of points
+is a singleton.
+\end{lemma}
+\begin{proof}
+The sets defined by a polynomial being nonzero form a basis of
+opens. Thus the intersection property is equivalent to having no
+cover by two proper closed subsets. It gives density and
+irreducibility of each nonempty open subset by taking finite
+intersections. In an image, pull back the two nonvanishing
+conditions and clear denominators. For a product, let
+$f(x,y),g(x,y)$ be nonzero at $(a,b),(c,d)$ respectively. First
+choose $x$ with $f(x,b)g(x,d)\ne0$, then $y$ with $f(x,y)g(x,y)\ne0$.
+This proves the assertion for the Zariski topology in all variables.
+
+Over an infinite field the product of two nonzero polynomials is
+nonzero at some point, by the univariate root bound and induction
+on the number of variables. Finally, points are closed, so in any
+finite set of points every subset is relatively closed.
+\end{proof}
+
+\begin{lemma}\label{lem:flat}
+If $S$ is irreducible, so are $S-S$ and $F_I(S)$. For any $S$, the span of
+differences of $F_I(S)$ is $F_I(W)$, and \eqref{eq:B} gives rank
+at most two for each difference in $F_I(S)$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:irred} to subtraction on $S\times S$ and to
+flattening. The other assertions follow from linearity.
+\end{proof}
+
+\begin{lemma}\label{lem:closure}
+Taking the Zariski closure in $V$ preserves irreducibility in both
+directions, the truth of \eqref{eq:B}, the set of centers, and $W$.
+For irreducible $S$, passing to a nonempty principal open subset of
+$S$ also preserves $W$.
+\end{lemma}
+\begin{proof}
+A polynomial vanishes on $S$ exactly when it vanishes on the closure.
+This gives the assertion on irreducibility by the principal open
+criterion. Apply Lemma~\ref{lem:rank} to the equations for each
+fixed center and to \eqref{eq:B}, extending first one variable and
+then the other. For $W$, use Lemma~\ref{lem:base} and the closed
+affine subspace $x_0+W$. The same argument applies to a dense
+principal open subset with a base point in that subset.
+\end{proof}
+
+\begin{lemma}\label{lem:drop}
+For disjoint $I,J$ one has $s_{I\cup J}\le s_I s_J$, with
+$s_{I\cup J}=s_I$ if $s_J\le1$. In particular inactive axes can be
+removed from a side when computing its support dimension. Moreover
+\[
+   s_i\le n_i,\qquad s_\varnothing\le1,\qquad
+   \dim W\le s_I s_{I^c}.
+\]
+\end{lemma}
+\begin{proof}
+The slices of $U_{I\cup J}$ onto $I$ span $U_I$, since successive
+slicing of generators is the same as fixing all complementary
+letters at once. The same holds for $J$. Choose $s_I$ coordinates
+separating $U_I$ by taking independent rows in a basis matrix, and
+similarly for $J$. On the product of the chosen coordinates,
+restriction is injective on $U_{I\cup J}$. Indeed a vector vanishing
+there vanishes first on the full $I$-slices at chosen $J$ coordinates,
+then on every $J$-slice. If $s_J=1$, fixing a coordinate nonzero on
+the supporting line recovers all the other $J$ coordinates by fixed
+multipliers. This one slice therefore maps $U_{I\cup J}$ onto $U_I$.
+If $s_J=0$ then $W=0$. The remaining bounds follow from the
+coordinate spaces on one and zero axes and from $U_L=W$.
+\end{proof}
+
+\begin{lemma}\label{lem:fixed}
+Suppose $W\ne0$, $s_i=1$, and $x_0\in S$. Restrict $S-x_0$ at a
+coordinate nonzero on $U_{\{i\}}$. The restriction satisfies
+\eqref{eq:B} exactly when $S$ does, and has a center exactly when
+$S$ does.
+\end{lemma}
+\begin{proof}
+Normalize a generator of $U_{\{i\}}$ to value one there.
+Reinserting this fixed vector recovers every member of $S-x_0$.
+Restriction takes submatrices of flattenings. Reinsertion repeats
+rows or columns with scalar multipliers. Neither operation increases
+the corresponding ranks. Apply these maps also to any proposed
+center, and use Lemma~\ref{lem:base} to undo the translation.
+\end{proof}
+
+\section{A matrix center on one cut}\label{sec:matrix}
+
+For a set of matrices $\mathcal X$, put
+$\mathcal W=\Span_K(\mathcal X-\mathcal X)$.
+A \emph{matrix center} is a matrix $H$ with $\rk(X-H)\le1$ for all
+$X\in\mathcal X$. On a cut $I$, such an $H$ for $F_I(S)$ can be
+reshaped to a tensor $D$ with $r_I(x-D)\le1$ for all $x\in S$.
+We call $D$ a center on that cut.
+
+\begin{lemma}\label{lem:matrix-unique}
+If $\mathcal W$ contains a matrix of rank at least three,
+$\mathcal X$ has at most one matrix center.
+\end{lemma}
+\begin{proof}
+After translation suppose that $0$ and $A\ne0$ are centers.
+Then $A=X-(X-A)$ has rank at most two. If $\rk A=2$, the sum
+of the column spaces of $X$ and $X-A$ contains $\Col A$ and
+has dimension at most two, so $\Col X\subseteq\Col A$. This
+bounds the rank on $\mathcal W$ by two.
+
+If $A=ab\ts$ has rank one, every nonzero $X$ shares its column
+line or its row line with $A$. Otherwise $X-A$ would have rank
+two, as seen in bases beginning with the two column and row
+directions. Hence $\mathcal X$ lies in the linear space
+\begin{equation}\label{eq:compression}
+     \{a v\ts+u b\ts : u,v\text{ arbitrary}\}.
+\end{equation}
+Every element of this space has rank at most two, again a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:unique}
+Over any field, $\rho\ge3$ implies uniqueness of a center if one exists.
+\end{proposition}
+\begin{proof}
+On a detecting cut every center gives a matrix center by
+Lemma~\ref{lem:simple}. Apply Lemmas~\ref{lem:flat}
+and~\ref{lem:matrix-unique} and use injectivity of flattening.
+\end{proof}
+
+The next lemma explains why one can often begin with a matrix
+center even though the problem asks for a tensor center.
+
+\begin{lemma}\label{lem:matrix-family}
+Suppose $\mathcal X$ is irreducible, all pairwise differences have
+rank at most two, and some element of $\mathcal W$ has rank at
+least three. Then $\mathcal X$ has a matrix center or the columns
+of $\mathcal W$ span a space of dimension three and so do its rows.
+\end{lemma}
+\begin{proof}
+Both dimensions are at least three. If one is at least four,
+transpose if necessary to put that one on the column side.
+Translate by a member of $\mathcal X$. The resulting family contains
+zero, has ranks at most two and has the same column and row spans as
+$\mathcal W$. If the rank never reaches two, zero is a center.
+
+We will twice use the following observation. In an irreducible
+matrix family of ranks at most two, reaching two and with pairwise
+differences of rank at most two, suppose the columns of the members
+span dimension at least four and the rows span dimension at least
+three. Then a fixed nonzero column $a$ can be adjoined to every
+member without raising the rank above two.
+
+Indeed, fix a rank-two member $X$. For any member $Y$,
+\[
+  \rk[\,X\ \ Y\,]\le3
+  \qquad\text{or}\qquad
+  \rk\begin{bmatrix}X\\Y\end{bmatrix}\le2 .
+\]
+If the column spaces meet nontrivially the first inequality holds.
+Otherwise $\ker(X-Y)=\ker X\cap\ker Y$, giving the second.
+Both conditions are closed in $Y$. The second cannot hold for all
+$Y$, since every row would lie in the row plane of $X$. The first
+therefore holds for all $Y$.
+
+Thus the column planes of the rank-two members meet pairwise.
+They span dimension at least four, since the rank-two locus is dense
+and containment of columns in a fixed subspace is closed.
+Two distinct planes meet in a line and span a three-space.
+Any plane outside this three-space must contain that line in order
+to meet both. Any plane inside must also contain the line to meet
+one outside. Choose $a\ne0$ on the line. By density,
+$\rk[\,X\ \ a\,]\le2$ on the whole family. This proves the observation.
+
+Apply the observation to the translated family. To find a common
+row for the augmented matrices, apply the same observation to
+their transposes $[\,X\ \ a\,]\ts$.
+The latter family is irreducible, attains rank two and still has
+differences of rank at most two. Its row span has dimension at
+least four. Its column span projects onto the old row span and
+contains the last coordinate line by taking $X=0$. Thus it too has
+dimension at least four. The second application gives a nonzero
+$(b\ts,t)$ such that
+\[
+       \rk\begin{bmatrix}X&a\\ b\ts&t\end{bmatrix}\le2
+       \qquad\text{for every }X.
+\]
+For $t\ne0$, clearing the last column gives the center $ab\ts/t$.
+For $t=0$, use a row with $a_i\ne0$ as pivot. All the other rows
+after elimination are multiples of $(b\ts,0)$, since $b\ne0$.
+With $v\ts$ the original $i$th row of $X$ divided by $a_i$, this
+puts $X$ in \eqref{eq:compression}, contradicting the rank
+hypothesis on $\mathcal W$. Translating back proves the result.
+\end{proof}
+
+\section{Deleting an active axis}\label{sec:delete}
+
+For the rest of this section assume that $S$ is irreducible,
+satisfies \eqref{eq:B}, and has a detecting cut $A\mid B$. In
+particular $s_A,s_B\ge3$. We shall use the condition
+\begin{equation}\label{eq:delete}
+        s_{A\setminus\{i\}}\le2
+        \qquad\text{for every active }i\in A,
+\end{equation}
+and its counterpart on $B$. We first derive the consequences of
+\eqref{eq:delete}. We then prove it when $S$ has no tensor center,
+distinguishing whether the detecting cut has a matrix center.
+
+\subsection{Three leading words}
+Order the axes once and for all, and use lexicographic order on
+words. The \emph{lead} of a nonzero array is the first word at
+which its entry is nonzero.
+
+\begin{lemma}\label{lem:leads}
+For a space $U$ of arrays, let $E$ be the set of leads of its
+nonzero elements. Then $\dim U=|E|$.
+\end{lemma}
+\begin{proof}
+Restriction to $E$ is injective, since a nonzero vector in the
+kernel would be nonzero at its own lead. Conversely choose a
+vector for each lead. In any nontrivial linear relation evaluate
+at the first lead with nonzero coefficient to get a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:side}
+Under \eqref{eq:delete}, $A$ has one active axis of support
+dimension $s_A\ge3$, or two active axes of support dimension two each.
+\end{lemma}
+\begin{proof}
+Choose three elements of $U_A$ with distinct leads by
+Lemma~\ref{lem:leads}. If the leads remain distinct on $J\subseteq A$,
+then $s_J\ge3$. Indeed, slice each vector by fixing the complementary
+letters to those of its own lead. The resulting vectors lie in $U_J$
+and have the three projected leads. Distinct leads give independence
+by looking at the first one in any proposed relation.
+
+At most two coordinates suffice to separate three words. First
+separate two of them. The third then needs to be distinguished from
+at most one of the first two. By \eqref{eq:delete}, every active
+axis must occur among these coordinates. Removing inactive axes
+preserves $s_A$ by Lemma~\ref{lem:drop}, so at least one axis is
+active. In the case of two, deleting one leaves the other with
+support dimension at most two and hence exactly two.
+\end{proof}
+
+\subsection{A cut without a center}
+
+\begin{lemma}\label{lem:avoid}
+For any prescribed nonzero column vector $a$ there is a difference
+$z\in S-S$ with $r_A(z)=2$ and $a\notin C_A(z)$. Two prescribed
+nonzero vectors may be avoided simultaneously.
+\end{lemma}
+\begin{proof}
+Suppose every column plane of a rank-two difference contains $a$.
+Project columns modulo $Ka$. Then all projected differences have
+rank at most one. This also holds on their span. To see this,
+translate the projected family to contain zero. Every nonzero
+member has rank one and any two share their column or their row
+line, by the rank-one argument in Lemma~\ref{lem:matrix-unique}.
+If two column lines differ, the corresponding row lines agree and
+every other member must share that row line, since it cannot share
+both column lines. Otherwise there is already a common column line.
+The rank bound follows in either case, including the zero family.
+
+Lifting back adds at most one to the rank on the whole span,
+contrary to detection. Finally the desired avoidance condition is
+$\rk[\,F_A(z)\ \ a\,]\ge3$ under \eqref{eq:B}. This is open, so
+two such conditions can be met together on the irreducible set
+$S-S$ by Lemma~\ref{lem:flat}.
+\end{proof}
+
+\begin{lemma}\label{lem:delete}
+If $A\mid B$ has no matrix center then \eqref{eq:delete} holds.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:matrix-family}, $s_A=s_B=3$. Suppose $i\in A$
+is active and $s_J\ge3$ for $J=A\setminus\{i\}$. Consider the
+planes $H=C_A(z)$ for $z\in S-S$ of $A$-rank two. For any such
+plane let $H_J$ denote the span of its slices onto $J$. Thus
+$H_J=C_J(z)$ has dimension at most two by \eqref{eq:B}.
+
+Two distinct planes $H,H'$ span $U_A$ and meet in a line.
+Consequently $H_J+H'_J=U_J$ has dimension at least three.
+For $0\ne w\in H\cap H'$, all its slices onto $J$ belong to
+$H_J\cap H'_J$. This intersection is therefore nonzero. Both
+$H_J,H'_J$ must have dimension two and their intersection dimension
+one. Viewed on $J\mid\{i\}$, the vector $w$ has rank one.
+
+Fix $H$. By Lemma~\ref{lem:avoid} we can choose a second plane
+avoiding any two specified nonzero vectors of $H$. Hence $H$
+contains at least three distinct lines of rank-one vectors on
+$J\mid\{i\}$. Start with an intersection line, avoid it to obtain
+a second, then avoid both to obtain a third. Scale generators
+of two lines so that their sum generates a third. Since this sum
+has rank one, the two generators share a column line or a row line.
+A common $J$ line is impossible since $\dim H_J=2$. Thus all of
+$H$ has a common $i$ line. Any two distinct planes share a nonzero
+vector, so their $i$ lines agree. Two such planes exist by
+Lemma~\ref{lem:avoid} and span $U_A$, forcing $s_i=1$.
+\end{proof}
+
+\begin{proposition}\label{prop:no-cut}
+If the detecting cut has no matrix center, each side has effective
+dimensions $(3)$ or $(2,2)$, and $\dim W\le9$.
+\end{proposition}
+\begin{proof}
+Use Lemmas~\ref{lem:delete} and~\ref{lem:side} on both sides.
+Now $s_A=s_B=3$, so Lemma~\ref{lem:drop} gives the dimension bound.
+\end{proof}
+
+\subsection{A cut with a center}
+Let $D$ be a center on $A\mid B$. Write $X=x-D$ and $Y=y-D$
+for residuals with $x,y\in S$. We say a block $T$ \emph{splits}
+if $r_T(X)\le1$ for every residual. In particular $A$ and $B$ split.
+
+First consider any two tensors $X,Y$ and disjoint blocks $J,T$.
+If $C_T(X)\cap C_T(Y)=0$, then
+\begin{equation}\label{eq:separate}
+       C_J(X-Y)=C_J(X)+C_J(Y).
+\end{equation}
+Indeed the column spaces on $J^c$ also meet only in zero, since all
+$T$-slices of a vector in their intersection vanish. Thus
+$\ker F_{J^c}(X-Y)=\ker F_{J^c}(X)\cap\ker F_{J^c}(Y)$.
+The difference and the vertical stack of the two matrices have
+the same kernel, hence the same rank. Their row spaces coincide
+by inclusion, giving \eqref{eq:separate} after transposition.
+
+\begin{lemma}\label{lem:split-support}
+Suppose $T$ splits, $s_T\ge2$ and $J\cap T=\varnothing$.
+Then $C_J(X)\subseteq U_J$ for every residual $X$. This inclusion
+uses neither irreducibility nor \eqref{eq:B}. Under both assumptions,
+if one residual has $r_J(X)\ge2$, then $s_J\le2$.
+\end{lemma}
+\begin{proof}
+Fix a nonzero residual $X$. The points $y\in S$ for which
+$C_T(X)$ and $C_T(Y)$ are independent lines form a nonempty open
+subset. Indeed the concatenated matrix must have rank at least
+two. If it never did, the $T$-support of every difference would
+lie in the line $C_T(X)$.
+
+For the first assertion choose such a $y$ and use \eqref{eq:separate} with
+$X-Y=x-y\in W$. For $X=0$ the inclusion is immediate.
+
+For the second assertion, assume $r_J(X)\ge2$. Then \eqref{eq:separate} and \eqref{eq:B} bound the dimension
+of the sum by two on the nonempty open set just found. This bound
+on a concatenated matrix is closed, so irreducibility extends it to
+every $y\in S$. All $C_J(Y)$ therefore lie in the same
+two-dimensional space $C_J(X)$, which then contains $U_J$.
+\end{proof}
+
+\begin{lemma}\label{lem:blocks}
+If disjoint blocks $T,U$ split and $s_T,s_U\ge2$, then every
+singleton outside $T\cup U$ splits.
+\end{lemma}
+\begin{proof}
+Suppose $i$ is outside both and $r_{\{i\}}(X)\ge2$. Choose $Y$
+whose lines on $T$ and on $U$ are both independent of those of
+$X$, using irreducibility. Across $T\cup\{i\}$ the rank of $X$
+is at least two by Lemma~\ref{lem:simple} applied to nested cuts.
+The rank of $Y$ is at least one. The column spaces meet only in
+zero, since their slices onto $T$ lie on independent lines.
+Likewise the row spaces meet only in zero by slicing onto $U$.
+The rank of the difference is then the sum of the ranks. Indeed
+disjoint column spaces give the intersection of the kernels as in
+Lemma~\ref{lem:matrix-family}, and the stacked rows span the direct
+sum of the row spaces. This contradicts \eqref{eq:B}.
+\end{proof}
+
+\begin{lemma}\label{lem:cdel}
+If $D$ is not a tensor center, \eqref{eq:delete} holds.
+\end{lemma}
+\begin{proof}
+Let $i\in A$ be active and set $J=A\setminus\{i\}$. Assume
+$s_J\ge2$. If $\{i\}$ splits, then so does $J$ by
+Lemma~\ref{lem:simple}. In that case $\{i\},J,B$ are three
+disjoint split blocks of support dimension at least two.
+For any axis apply Lemma~\ref{lem:blocks} to the two blocks
+that do not contain it. All singleton cuts split, which would make $D$ a tensor
+center. Hence some residual $X$ has $r_{\{i\}}(X)\ge2$. Since $A$
+splits, $r_J(X)\ge2$ as well by Lemma~\ref{lem:simple}.
+The second part of Lemma~\ref{lem:split-support} with $T=B$ gives
+$s_J\le2$.
+\end{proof}
+
+\begin{lemma}\label{lem:single}
+If each side has just one active axis, $D$ is a tensor center.
+\end{lemma}
+\begin{proof}
+For every $J\subseteq A$, use $T=B$ in Lemma~\ref{lem:split-support} to
+obtain $C_J(X)\subseteq U_J$. This gives rank at most one on
+every inactive singleton of $A$ and on their union by
+Lemma~\ref{lem:drop}. Since $A$ splits, the remaining singleton
+splits by Lemma~\ref{lem:simple}. Repeat on $B$.
+\end{proof}
+
+\begin{proposition}\label{prop:with-cut}
+If $D$ fails to be a tensor center then the effective dimensions
+are $(2,2,m)$ with $m\ge3$ or $(2,2,2,2)$. In the former case
+$\dim W\le4m$.
+\end{proposition}
+\begin{proof}
+Apply Lemmas~\ref{lem:cdel} and~\ref{lem:side} on both sides and
+exclude two single active axes by Lemma~\ref{lem:single}.
+A side with two active axes has support dimension at most four
+by Lemma~\ref{lem:drop}. This proves the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:centers}]
+Choose any detecting cut. If $S$ has no center, the two cases in
+Propositions~\ref{prop:no-cut} and~\ref{prop:with-cut} exhaust the
+possibilities. Each allows at most four active axes. Thus $e\ge5$
+forces existence. Proposition~\ref{prop:unique} gives uniqueness.
+\end{proof}
+
+\section{Detection and recovery from three points}\label{sec:detect}
+
+Once a center exists, the active axes constrain the ranks in $W$.
+We first use these ranks to test existence. We then recover a center
+by linear equations even when no cut detects a rank of three.
+
+\subsection{A test by differences}
+
+A statement for a general triple means that it holds on a nonempty
+relatively open subset of $S^3$. For irreducible $S$ this subset is
+dense by Lemma~\ref{lem:irred}. For a block $I$ consider the condition
+\begin{equation}\label{eq:side-test}
+ I\text{ contains at least two active axes}\quad\text{or}\quad s_I\ge3.
+\end{equation}
+
+\begin{lemma}\label{lem:triple}
+Let $S$ be irreducible with center $D$. For a general triple
+$x_1,x_2,x_3$ put $X_j=x_j-D$. On every active axis $i$ the three
+lines $C_{\{i\}}(X_j)$ are pairwise distinct. On every block $I$
+satisfying \eqref{eq:side-test}, the three lines $C_I(X_j)$ are
+linearly independent.
+\end{lemma}
+\begin{proof}
+For each active $i$ and each pair of indices require the two
+singleton flattenings, placed side by side, to have rank at least
+two. This is an open condition by Lemma~\ref{lem:rank}. It is nonempty
+because otherwise all residual columns would lie in a fixed space
+of dimension at most one. That space would contain $U_{\{i\}}$.
+Similarly, when $s_I\ge3$ we can require the three flattenings on
+$I$, placed side by side, to have rank at least three. Indeed the
+span of all the residual columns contains $U_I$, and each residual
+has rank at most one. The finitely many open conditions can be met
+simultaneously.
+
+Suppose $I$ contains two active axes $i,k$. Each $C_I(X_j)$ is
+generated by the product of the corresponding factors of $X_j$.
+A functional on the $i$-factor can annihilate the second product
+without killing the first. A functional on the $k$-factor can do the
+same for the third. Contracting by both isolates the first product
+in any linear relation. Permuting the indices proves independence.
+\end{proof}
+
+\begin{theorem}\label{thm:detect}
+Let $S$ be irreducible and satisfy \eqref{eq:B}, with $e\ge5$.
+Fix a cut $A\mid B$ whose two sides satisfy \eqref{eq:side-test}
+and a scalar $\lambda\in K\setminus\{0,1\}$. The following are equivalent.
+\begin{enumerate}
+\item $S$ has a center.
+\item $\rho\ge3$.
+\item There are $x_1,x_2,x_3\in S$ with
+\begin{equation}\label{eq:detect}
+ r_A\bigl((x_1-x_2)-\lambda(x_3-x_2)\bigr)\ge3.
+\end{equation}
+\end{enumerate}
+When they hold, the rank in \eqref{eq:detect} is exactly three
+for every successful triple, and any such triple recovers the
+unique center. A general triple succeeds simultaneously for all
+the indicated cuts.
+\end{theorem}
+\begin{proof}
+Such a cut exists by putting two active axes on one side and
+leaving the rest on the other. Also $K$ is infinite, since an
+irreducible set of points over a finite field is a singleton.
+If $D$ is a center, write $F_A(x_j-D)=u_jv_j\ts$ for the general
+triple of Lemma~\ref{lem:triple}. Both lists $(u_j)$ and $(v_j)$ are
+independent. The observed matrix in \eqref{eq:detect} is therefore
+\[
+ [u_1\ u_2\ u_3]\operatorname{diag}(1,\lambda-1,-\lambda)
+ [v_1\ v_2\ v_3]\ts
+\]
+of rank three. This implication uses only the existence of the
+center, irreducibility and the two side conditions.
+Conversely, the tensor in \eqref{eq:detect} belongs to $W$. Thus a
+successful triple gives $\rho\ge3$, and Theorem~\ref{thm:centers}
+gives existence and uniqueness.
+
+For any successful triple the same matrix factorization forces
+both lists to be independent, since each has length three. Set
+$M_{ij}=F_A(x_i-x_j)$. Its column space is $Ku_i+Ku_j$ for $i\ne j$,
+by independence of $v_i,v_j$. Hence for distinct $i,j,k$,
+\[
+ L_i=\Col M_{ij}\cap\Col M_{ik}=Ku_i.
+\]
+Let $\pi_1$ project $L_1\oplus L_2$ onto $L_1$ along $L_2$. Applying
+it to each column of $M_{12}$ gives $u_1v_1\ts$. We recover $D$ by
+\[
+                   F_A(D)=F_A(x_1)-\pi_1 M_{12}.
+\]
+A single unsuccessful triple does not rule out a center.
+For instance, on the cone of simple tensors in five binary
+factors over an infinite field, take $u,0,\lambda u$ with
+$u$ the all-ones tensor. The three points are distinct, but
+the test gives a multiple of $u$.
+\end{proof}
+
+\begin{corollary}\label{cor:centered-low}
+If $S$ is irreducible with a center and $\rho\le2$, then $e\le3$.
+When $e=3$ all active supports have dimension two, and when $e=2$
+at least one does. In particular $h\le\max\{2N,8\}$, taking $N=0$ if there are no axes.
+\end{corollary}
+\begin{proof}
+By the first part of the proof of Theorem~\ref{thm:detect}, no cut
+can satisfy \eqref{eq:side-test} on both sides. Four active axes
+would give such a cut. If $s_i\ge3$, the complement of $i$ therefore
+has at most one active axis and support dimension at most two.
+Lemma~\ref{lem:drop} allows the inactive axes to be dropped in this
+last count. The product of the active dimensions bounds $h$ by the
+same lemma, giving the assertion.
+\end{proof}
+
+\subsection{A linear system on singleton cuts}
+
+For a quadratic minor $q$ write
+$B_q(X,Y)=q(X+Y)-q(X)-q(Y)$. For rows $i,j$ and columns $b,c$
+this is
+\[
+ X_{ib}Y_{jc}+Y_{ib}X_{jc}-X_{ic}Y_{jb}-Y_{ic}X_{jb},
+\]
+bilinear in every characteristic.
+
+\begin{lemma}\label{lem:polar}
+Let $M,Y$ have the same size and $\rk M\ge2$. If $B_q(M,Y)=0$
+for every two-row, two-column minor $q$, then
+$\Col Y\subseteq\Col M$ and $\Col Y\ts\subseteq\Col M\ts$.
+\end{lemma}
+\begin{proof}
+Write $[Y_b]$ for the class of column $b$ modulo $\Col M$.
+Expanding the polar equations for columns $b,c$ and one fixed
+row $i$, with the other row varying, gives
+\[
+                  M_{ic}[Y_b]=M_{ib}[Y_c].
+\]
+Two rows and two columns with nonzero minor first give
+$[Y_b]=[Y_c]=0$ for those columns. Pairing one of them with
+any other column makes all classes zero. Transposition proves
+the second inclusion.
+\end{proof}
+
+\begin{theorem}\label{thm:recover}
+Suppose $S$ is irreducible and $e\ge3$. Fix $x_0\in S$ and let $q$
+run over all quadratic minors of all singleton flattenings,
+viewed as functions on $V$. Then $S$ has at most one center.
+A center exists if and only if the linear system
+\begin{equation}\label{eq:center-system}
+ B_q(x-x_0,D)=q(x)-q(x_0) \qquad (x\in S,\ \text{all }q)
+\end{equation}
+has a unique solution $D$ and $x_0-D$ is simple.
+When a center exists, a general triple recovers it by
+\eqref{eq:center-system} restricted to those three points with one as base,
+using any one active singleton cut.
+\end{theorem}
+\begin{proof}
+Equation~\eqref{eq:center-system} says $q(x-D)=q(x_0-D)$. Thus every
+center solves the system, and a solution passing the test at
+$x_0$ is a center by Lemma~\ref{lem:simple}.
+
+Suppose a center exists. Choose the triple of Lemma~\ref{lem:triple}
+and an active axis $i$. In the singleton flattening at $i$ the
+residuals have pairwise distinct column lines, and their row lines
+$R_1,R_2,R_3$ are independent because the complement contains
+two active axes. Each pairwise difference has rank two and row
+space $R_j+R_k$ for the corresponding indices $j,k$.
+A vector $Z$ in the homogeneous kernel for the triple satisfies
+the polar equations with all three differences, by subtraction.
+Lemma~\ref{lem:polar} puts every row of $F_{\{i\}}(Z)$ in
+\[
+        (R_1+R_2)\cap(R_1+R_3)\cap(R_2+R_3)=0.
+\]
+Hence $Z=0$. For any original base $x_0$, subtracting two
+equations of the full system gives the corresponding equation
+on the triple. This proves uniqueness in both systems.
+\end{proof}
+
+Theorem~\ref{thm:recover} imposes no rank hypothesis on the
+differences or their span. Solving the equations on a sample alone
+cannot certify the condition on every $x\in S$. For example, take
+the full binary three-factor space over an infinite field and
+sample a general triple on its simple cone. The triple uniquely
+recovers zero and passes the base point test, but the whole space
+has no center, as we verify in Section~\ref{sec:equality}.
+
+\begin{example}\label{prop:two-axes}
+The threshold of three active axes is sharp. Over an infinite
+field take all
+\[
+ X(t)=\begin{pmatrix}1&t\\ t^{-1}&1\end{pmatrix}
+ \qquad(t\in K^\times).
+\]
+This is an irreducible image of $K^\times$. For $t\ne1$ the
+difference $X(t)-X(1)$ is invertible, so both axes are active.
+Yet each $\operatorname{diag}(1-r,1-r^{-1})$ with $r\in K^\times$
+is a center, as the residual has determinant zero.
+\end{example}
+
+\section{Four active axes of support dimension two}\label{sec:four}
+
+Bounding each support by four in Lemma~\ref{lem:drop} would allow
+sixteen directions here. To obtain nine, we use a cut that crosses the
+original one. Assume the hypotheses of Section~\ref{sec:delete},
+with a center $D$ on $A\mid B$ which fails to be a tensor center,
+and two active axes of support dimension two on each side.
+
+\subsection{Selecting four coordinates on each side}
+
+Choose an active $i\in A$ and $k\in B$. Put $J=A\setminus\{i\}$
+and $H=B\setminus\{k\}$. All four blocks $\{i\},J,\{k\},H$
+have support dimension two by Lemma~\ref{lem:drop}. In each block
+choose two coordinate evaluations separating its support.
+
+\begin{lemma}\label{lem:grid}
+Reading the four chosen pairs on $\{i\},J$ gives an injective map
+$G_A:U_A\to\Mat$, preserving rank across $\{i\}\mid J$.
+The same holds for $G_B:U_B\to\Mat$ on $\{k\},H$.
+\end{lemma}
+\begin{proof}
+On $U_A$ the columns of the internal matrix belong to $U_{\{i\}}$.
+Restriction to the two rows chosen on this block is injective on
+the column space and preserves its dimension. The rows belong
+to $U_J$, so the same argument restricted to the chosen columns
+preserves row rank. A zero reading therefore means a zero vector.
+The other side works identically.
+\end{proof}
+
+\begin{lemma}\label{lem:patch}
+There are a fixed column $b$ and a fixed row $a$ of the residual
+matrices $F_A(X)$ such that on a nonempty principal open subset
+$S^\circ\subseteq S$ the matrices
+\[
+  P_x=G_A(F_A(X)_{\cdot b}),\qquad
+  T_x=G_B((F_A(X)_{a\cdot})\ts)
+\]
+are both invertible. There $p_x=F_A(X)_{ab}\ne0$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:split-support} with $T=B$
+to place the columns in $U_A$, and with $T=A$ to place the
+transposed rows in $U_B$. We do not need $X$ itself to lie in $W$. In the proof of Lemma~\ref{lem:cdel},
+$s_J=2$ gave some residual of rank at least two on $\{i\}$.
+Its nonzero columns on $A\mid B$ are proportional, so any one
+of them has that same internal rank on $\{i\}\mid J$.
+Choose such a column $b$. Lemma~\ref{lem:grid} gives
+$\det P_x\ne0$ there. Choose $a$ likewise on the other side.
+The nonvanishing loci of the two determinants meet by
+irreducibility. On their intersection, the chosen column and row
+of the rank-one matrix are nonzero, so their intersection entry
+is nonzero too.
+\end{proof}
+
+Write $Q_x=p_x^{-1}T_x$. For matrices we use $\otimes$ for the
+Kronecker product. Figure~\ref{fig:cross} shows how the change of
+cut acts on the selected entries.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \s in {0,6.9}{
+  \begin{scope}[xshift=\s cm]
+    \foreach \x/\y/\t in {0/1/i,1.65/1/J,0/0/k,1.65/0/H}{
+      \node[draw,minimum width=1.14cm,minimum height=.61cm,rounded corners=2pt]
+        at (\x,\y) {$\t$};
+    }
+  \end{scope}
+}
+\draw[thick,ink] (-.91,.5)--(2.56,.5);
+\draw[thick,ink] (7.725,-.64)--(7.725,1.64);
+\node[left] at (-.66,1) {rows};
+\node[left] at (-.66,0) {columns};
+\node[above] at (6.9,1.3) {rows};
+\node[above] at (8.55,1.3) {columns};
+\draw[->,thick] (2.96,.5)--node[above]{regroup} (5.63,.5);
+\node at (.825,-1.02) {$\operatorname{vec}(P_x)\operatorname{vec}(Q_x)\ts$};
+\node at (7.725,-1.02) {$P_x\otimes Q_x$};
+\end{tikzpicture}
+\caption{Two arrangements of the same sixteen entries of a residual
+on $S^\circ$. Each block has two selected indices. The solid line
+separates row and column blocks. On the left each matrix is read as
+a vector in lexicographic order. On the right the row indices come
+from $i$ and $k$.}\label{fig:cross}
+\end{figure}
+
+\Needspace{10\baselineskip}
+\begin{lemma}\label{lem:cross}
+Read the sixteen entries of a tensor on the chosen coordinates
+as a matrix with rows on $\{i,k\}$ and columns on $J\cup H$.
+This linear map is injective on $W$ and takes $X=x-D$, for
+$x\in S^\circ$, to $P_x\otimes Q_x$. In particular
+\begin{equation}\label{eq:cross}
+ \rk(P_x\otimes Q_x-P_y\otimes Q_y)\le2\qquad(x,y\in S^\circ).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Before regrouping, the chosen rows and columns separate the two
+supports by Lemma~\ref{lem:grid}. As in Lemma~\ref{lem:drop},
+they determine every member of $W$. Now the rank-one matrix
+$F_A(X)$ is the product of its $b$th column and $a$th row divided
+by $p_x$. Thus a selected entry with indices $(u,v,w,z)$ on the
+four blocks is $(P_x)_{uv}(Q_x)_{wz}$. Putting $(u,w)$ on the row
+side and $(v,z)$ on the column side gives the claimed Kronecker
+product. The difference is a submatrix of $F_{\{i,k\}}(x-y)$.
+\end{proof}
+
+\subsection{What a crossed cut forces}
+
+For $P,R\in\Mat$ put
+\[
+    \beta(P,R)=\det(P+R)-\det P-\det R
+             =\tr((\adj P)R).
+\]
+The last identity follows by expanding the two-by-two determinants.
+
+\begin{lemma}\label{lem:det-relation}
+For invertible $P,Q,R,T\in\Mat$ consider the two equalities
+\begin{align}
+      \det P\det Q &= \det R\det T,\label{eq:product}\\
+      \beta(P,R)&=(\det P\det Q)\,\beta(Q^{-1},T^{-1}).\label{eq:polar}
+\end{align}
+Together they imply $\rk(P\otimes Q-R\otimes T)\le2$.
+Conversely this rank bound gives both equalities if $P,R$ are
+nonproportional and $Q,T$ are nonproportional. For arbitrary
+invertible factors the rank bound and \eqref{eq:product} imply
+\eqref{eq:polar}.
+\end{lemma}
+\begin{proof}
+Set $E=P^{-1}R$, $F=QT^{-1}$. Multiply the difference on the
+left by $P^{-1}\otimes I_2$ and on the right by $I_2\otimes T^{-1}$,
+giving $M=I_2\otimes F-E\otimes I_2$ of the same rank.
+Equalities \eqref{eq:product} and \eqref{eq:polar} say respectively
+that $u=0$ and $v=0$, where
+\[
+     u=\det E-\det F,\qquad v=\tr F-\tr E.
+\]
+Indeed $\beta(P,R)=\det P\tr E$ and
+$\beta(Q^{-1},T^{-1})=\tr F/\det Q$.
+
+Put $C=uI_2+v\adj F$. The matrix of signed minors of order three,
+transposed, is
+\begin{equation}\label{eq:adj}
+    \adj M=I_2\otimes(FC)-(\adj E)\otimes C.
+\end{equation}
+For clarity, write $E=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$.
+Expanding cofactors of
+$\left(\begin{smallmatrix}F-aI_2&-bI_2\\-cI_2&F-dI_2\end{smallmatrix}\right)$
+in two-by-two blocks gives
+\[
+ \begin{bmatrix}
+ (F-dI_2)C & bC\\
+ cC & (F-aI_2)C
+ \end{bmatrix},\qquad
+ C=\begin{bmatrix}u+vF_{22}&-vF_{12}\\-vF_{21}&u+vF_{11}\end{bmatrix}
+\]
+with entries of $F$ numbered from one. Thus \eqref{eq:adj} involves
+no division, even in characteristic two.
+
+The rank bound is equivalent to vanishing of \eqref{eq:adj}.
+This holds if $u=v=0$. Conversely suppose the adjugate vanishes.
+If $C\ne0$, comparison at one nonzero entry of $C$ in all four
+blocks gives $\adj E=tI_2$ and $FC=tC$, hence $E=tI_2$.
+Under the nonproportionality hypotheses neither $E$ nor $F$ is
+scalar, so $C=0$. Since $\adj F$ is nonscalar, $u=v=0$ follows.
+Finally, if $u=0$ is known and $v\ne0$, then $C=v\adj F$ is
+invertible. We obtain $F=tI_2=E$, contradicting $v\ne0$.
+\end{proof}
+
+\begin{lemma}\label{lem:reduce}
+There is one $c\in K^\times$ such that on $S^\circ$
+\[
+    \det P_x\det Q_x=c,\qquad
+    \beta(P_x,P_y)=c\,\beta(Q_x^{-1},Q_y^{-1})\quad(x,y\in S^\circ).
+\]
+\end{lemma}
+\begin{proof}
+Fix $x,y$. The open subset $S^\circ$ has the same direction space
+by Lemma~\ref{lem:closure}. Thus both supports still have dimension
+at least three. Choose $z\in S^\circ$ whose residual line on each
+side is independent of the corresponding line for $x$ and also
+of the one for $y$. Each of these four conditions is a nonempty
+open condition by the argument of Lemma~\ref{lem:split-support}.
+The sampled matrices retain this nonproportionality by
+Lemma~\ref{lem:grid}, including after normalization by the pivot.
+Apply Lemma~\ref{lem:det-relation} and \eqref{eq:cross} first to
+$x,z$ and then to $y,z$. The determinant products at $x$ and $y$
+are both equal to the one at $z$. Their common value is nonzero.
+The last assertion of that lemma now gives the polar identity
+for $x,y$ themselves.
+\end{proof}
+
+\subsection{A quadratic map in four variables}
+
+\begin{lemma}\label{lem:quadratic}
+Let $(P_x,Q_x)$ be any family in $\Mat\times\Mat$ with $Q_x$
+invertible and
+$\beta(P_x,P_y)=c\,\beta(Q_x^{-1},Q_y^{-1})$ for all pairs, with
+fixed $c\ne0$. The span of differences of $P_x\otimes Q_x$ has
+dimension at most nine.
+\end{lemma}
+\begin{proof}
+Write $Z_x=Q_x^{-1}$. In the eight-dimensional space of matrix
+pairs the bilinear form
+\[
+    ((P,Z),(R,U))\longmapsto\beta(P,R)-c\,\beta(Z,U)
+\]
+is nondegenerate. Indeed pairing with the four matrix units in
+each component retrieves each entry up to sign and a nonzero
+factor. The span of $(P_x,Z_x)$ is totally isotropic for this
+form. It lies in its orthogonal complement and hence has dimension
+at most four.
+
+On this subspace consider the homogeneous quadratic map
+\[
+           (P,Z)\longmapsto(P\otimes\adj Z,\det Z).
+\]
+The adjugate is linear in size two. In at most four coordinates
+there are at most ten quadratic monomials, four squares and six
+mixed products. Hence the values of the map span dimension at
+most ten, even in characteristic two. Multiplying the value at
+$(P_x,Z_x)$ by $\det Q_x$ gives $(P_x\otimes Q_x,1)$.
+Differences of these normalized vectors have last coordinate
+zero, losing at least one dimension for a nonempty family.
+The empty family has zero difference span.
+\end{proof}
+
+\begin{proposition}\label{prop:nine}
+In the four-axis case of Proposition~\ref{prop:with-cut},
+$\dim W\le9$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:closure}, the differences on $S^\circ$ span
+$W$. By Lemma~\ref{lem:cross}, the crossed matrix map preserves
+this dimension. Apply Lemmas~\ref{lem:reduce} and~\ref{lem:quadratic}.
+\end{proof}
+
+\section{Spaces of low flattening rank}\label{sec:low}
+
+Here $W$ can be any linear space of tensors. We assume $d\ge3$
+and $n_i\ge2$ throughout the section. Write $h=\dim W$ and recall
+\[
+  T=1+\sum_i(n_i-1),\qquad B_0=\max\{2N,8\},\qquad M_0=\max\{T,B_0\}.
+\]
+We first determine the maximum of $h$ when $\rho\le2$, so the rank
+bound holds on all of $W$. We then use the leads and the matrix argument to find
+a single tangent space containing $W$ when $h>B_0$ and
+$K$ is infinite.
+
+\begin{proposition}\label{prop:low}
+Over any field, the largest dimension of a linear space $W$ with
+$\rho\le2$ is $M_0$.
+\end{proposition}
+
+\subsection{Counting leading words}
+
+Let $E$ be the set of leads of nonzero elements of $W$ in the fixed
+lexicographic order. On a cut, a \emph{matching} is a set of words
+with pairwise distinct row projections and pairwise distinct column
+projections. As in Meshulam~\cite[Theorem~1]{Meshulam}, we use
+leading positions to bound rank. The same order must work even when
+row axes and column axes alternate.
+
+\begin{lemma}\label{lem:matching}
+Fix a cut $I$. If $r_I(w)\le2$ for every $w\in W$, then $E$ has no
+matching of size three on this cut.
+\end{lemma}
+\begin{proof}
+Suppose the leads $x_1,x_2,x_3$ of $u_1,u_2,u_3$ form a matching.
+Let $D(u)$ be the minor on those three rows and columns, with the
+leads on the diagonal. By hypothesis
+\[
+ D(u_1+u_2+u_3)-\sum_{a<b}D(u_a+u_b)+\sum_a D(u_a)=0.
+\]
+Expanding leaves precisely the signed products using each vector
+once. In each product the three indices of the entries sum
+coordinatewise to $x_1+x_2+x_3$, since we use each chosen row
+and column once. We add letters in the nonnegative integers.
+A nonzero entry from $u_a$ has index lexicographically at least
+$x_a$. Additivity of this order forces equality in all three
+positions. Only the diagonal product $\prod_a u_a(x_a)$ survives.
+It is nonzero, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:compress}
+A word set admitting no matching of size three on any cut can be
+replaced by a coordinatewise downward closed set of the same
+cardinality with the same prohibition.
+\end{lemma}
+\begin{proof}
+Fix an axis $i$ and two letters $\ell<b$ on it. Replace $b$ by
+$\ell$ wherever the resulting word was absent. This preserves
+cardinality. Suppose a matching of size three occurs after the
+move. Orient the cut with $i$ on the row side. For each newly
+created word in the matching, interchange its row with the
+corresponding row with letter $b$. These row transpositions are
+disjoint. Each new word returns to its original location.
+A selected word in a corresponding upper row survived the move,
+so its lower counterpart was already present. No other selected
+word lies in a transposed row. This lifts the matching to the old
+set, as illustrated in Figure~\ref{fig:swap}. A move changing
+any word decreases the sum of all letters, so iteration ends at
+a downward closed set.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \s/\t in {0/before,5.8/after}{
+  \begin{scope}[xshift=\s cm]
+    \draw (0,0) rectangle (2.4,1.4);
+    \draw (0,.7)--(2.4,.7) (1.2,0)--(1.2,1.4);
+    \node[left] at (0,1.05) {$r_b$};
+    \node[left] at (0,.35) {$r_\ell$};
+    \node[above] at (.6,1.4) {$c_1$};
+    \node[above] at (1.8,1.4) {$c_2$};
+    \node[below] at (1.2,-.07) {\t};
+  \end{scope}
+}
+\draw[thick,->] (2.9,.7)--node[above]{move} (4.6,.7);
+\fill[ink] (.6,1.05) circle (.10) (1.8,.35) circle (.10)
+           (6.4,.35) circle (.10) (7.6,1.05) circle (.10);
+\draw[thick] (1.8,1.05) circle (.10) (7.6,.35) circle (.10);
+\end{tikzpicture}
+\caption{One row swap in Lemma~\ref{lem:compress}. Both open and
+filled circles mark present words. The filled circles show the two
+matched words in these rows. The third lies outside them. Read from
+right to left to lift the matching. The entry at $(r_b,c_2)$
+survived because $(r_\ell,c_2)$ was present.}\label{fig:swap}
+\end{figure}
+
+Write $B(c)$ for the words differing from $c$ on at most one
+axis. Thus $|B(c)|=T$.
+
+\begin{lemma}\label{lem:low-count}
+Suppose a downward closed set $H$ admits no matching of size three
+on any cut. Either $H\subseteq B(0)$ or $|H|\le B_0$.
+\end{lemma}
+\begin{proof}
+Take $x\in H$ nonzero on two distinct axes $i,j$. On any cut
+separating them there cannot be both a nonzero row different from
+the row of $x$ and a nonzero column different from its column.
+Downward closure would put the former at the zero column and the
+latter at the zero row, giving a matching with $x$.
+
+Call an axis used if some letter on it is nonzero in $H$.
+There is at most one further used axis. Indeed, put two such
+axes on opposite sides of a cut separating $i,j$ and use a row
+and a column supported on these axes alone. If only $i,j$ are
+used, at least one admits just one nonzero letter by the same
+obstruction, giving at most $2N$ words.
+
+Suppose there is a third used axis $k$. Isolate $i$ and use a
+column supported on $k$ alone. It differs from the column of
+$x$ at $j$, forcing every nonzero $i$th letter to equal $x_i$.
+The same holds for $j$. Thus any two axes simultaneously nonzero
+in a word admit just two letters each, including zero. If all
+three axes have this property there are at most eight words.
+Otherwise $k$ can be nonzero only by itself. There are at most
+four words with $k$th letter zero and at most $N$ others.
+Now $4+N\le B_0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:low}]
+By Lemma~\ref{lem:leads}, $h=|E|$. Apply
+Lemmas~\ref{lem:matching}--\ref{lem:low-count} to get $h\le M_0$.
+All three terms occur. The coordinate space on $B(0)$ has
+dimension $T$. On any cut its support is contained in the union
+of one row and one column. The full coordinate blocks of sizes
+$N\times2$ and $2\times2\times2$ have dimensions $2N$ and eight.
+For each block choose axes of sufficient size, fix the remaining
+letters at zero and extend by zero off the block. On every cut at
+least one side of the block has at most two indices.
+\end{proof}
+
+For completeness, even if $d<3$ the upper bound
+$h\le\max\{T,2N\}$ holds with $N=0$ for an empty axis set.
+The same counting proof gives at most $T$ words in the ball
+case and at most $2N$ when two axes are used together.
+
+\subsection{Undoing the compressions}
+
+To control $W$ itself we need the positions of the original leads.
+A large set retains the ball property when we undo each move.
+
+\begin{lemma}\label{lem:ball}
+If $E$ admits no matching of size three on any cut and $|E|>B_0$,
+then $E\subseteq B(c)$ for some word $c$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:low-count} the final set of
+Lemma~\ref{lem:compress} lies in $B(0)$. Suppose one move on axis
+$i$ takes a set $H$ into $B(c)$. Call a word in $H$ outer if it
+differs from $c$ outside $i$. Such a word differs there on exactly
+one axis, and the move sends its $i$th letter to $c_i$. The move
+is injective on $H$, so an outer word is determined by its
+projection away from $i$. If the outer words have a common
+$i$th letter, replacing $c_i$ by that letter gives the required
+ball. If there are none, $B(c)$ already works.
+
+Otherwise take outer words $x,y$ with distinct $i$th letters.
+Let $j,k$ be their respective axes of change outside $i$, possibly
+equal. Their projections away from $i$ are distinct by injectivity.
+A word agreeing with $c$ outside $i$ must use $x_i$ or $y_i$,
+since a third letter would complete a matching on the cut
+isolating $i$. No outer word can change an axis $r$ outside
+$\{i,j,k\}$, since it would complete a matching with $x,y$ on the
+cut $\{i,r\}$. Thus
+\[
+ |H|\le 2+(n_j-1)+(n_k-1)\le 2N,
+\]
+a contradiction. Reversing all moves proves the result.
+\end{proof}
+
+\subsection{Tangent spaces and the threshold}
+
+For vectors $v_i\in V_i$ normalized by $v_i(c_i)=1$ at some word
+$c$, write
+\[
+ \mathcal T(v)=\sum_{i\in L}
+   v_1\otimes\cdots\otimes v_{i-1}\otimes V_i\otimes
+   v_{i+1}\otimes\cdots\otimes v_d
+\]
+in the fixed order of the axes. We call this the Segre tangent
+space at $\bigotimes_i v_i$. We use this linear description
+throughout. For a word $x$ put $v(x)=\prod_i v_i(x_i)$.
+Relative to $c$, the support of a word consists of the axes where
+it differs from $c$. Write $xy$ for the word combining two
+disjointly supported changes and $f_x(w)=w(x)$.
+
+\begin{lemma}\label{lem:tangent}
+The space $\mathcal T(v)$ has dimension $T$. All flattenings of its elements
+have rank at most two. Restriction to $B(c)$ is an isomorphism
+onto $K^{B(c)}$. For words $x,y$ supported on opposite sides of a
+cut, the coordinate forms on $\mathcal T(v)$ satisfy
+\begin{equation}\label{eq:tangent-rule}
+ f_{xy}=v(x)f_y+v(y)f_x-v(x)v(y)f_c .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On a generator varying a single factor, one side of the cut
+retains all its factors. This gives \eqref{eq:tangent-rule}
+by substitution. The formula expresses a flattening as the sum of
+two outer products by grouping the first and last terms together.
+It also determines every entry from those on $B(c)$ by splitting
+a support of size at least two into two nonempty parts.
+To prescribe the entries, first take the desired multiple of
+$\bigotimes_i v_i$ to match the entry at $c$. Correct each
+remaining entry of $B(c)$ by replacing the changed factor by
+the corresponding basis vector, scaled by the required correction.
+This affects no other entry of $B(c)$.
+\end{proof}
+
+\begin{proposition}\label{prop:low-examples}
+Over every field the two full blocks in the proof of
+Proposition~\ref{prop:low} have no center, and neither lies in
+any $\mathcal T(v)$.
+\end{proposition}
+\begin{proof}
+Choose two varying axes and separate them by a cut. The block
+contains a full two-by-two submatrix. For any proposed center,
+prescribe the entries of a block member there to equal those of
+the center plus the identity. The difference has rank at least two.
+For any normalizing word $c$, choose a word of the block differing
+from $c$ on both chosen axes. Its coordinate unit tensor violates
+\eqref{eq:tangent-rule}, since the left side is one and all
+three entries on the right vanish.
+\end{proof}
+
+\begin{theorem}\label{thm:large-low}
+Suppose $K$ is infinite, $\rho\le2$ and $h>B_0$. Then
+$W\subseteq\mathcal T(v)$ for some $v$. If $h=T$ the inclusion
+is an equality. The strict threshold is optimal for every format.
+\end{theorem}
+
+It remains to prove the inclusion. Equality then follows from
+Lemma~\ref{lem:tangent}, and the larger of the two blocks in
+Proposition~\ref{prop:low-examples} has dimension $B_0$.
+The next step selects coordinates on $W$ that will let us compare
+matrix decompositions from different cuts.
+
+By Lemmas~\ref{lem:leads}, \ref{lem:matching} and~\ref{lem:ball},
+$E\subseteq B(c)$ for some $c$. We do not require $c\in E$.
+Call a word supported on exactly one axis a \emph{single change}.
+Take a minimal set $P$ of single changes such that $f_c$ and
+$f_p$ for $p\in P$ separate points of $W$. This is possible
+because the leads suffice. Set
+\[
+ \epsilon=\rk(f_c|_W),\qquad
+ m=|P|,\qquad m_I=|\{p\in P:\text{the change is in }I\}|,
+ \qquad m_i=m_{\{i\}} .
+\]
+We call $m_I$ the weight of $I$. The value $\epsilon=0$ is allowed. Call $I\mid J$ with $J=I^c$
+\emph{admissible} if $m_I+\epsilon,m_J+\epsilon\ge3$, and
+\emph{strong} if $m_I,m_J\ge3$. Admissible cuts suffice to
+compare coefficients of single changes. On a strong cut we can
+choose $w\in W\cap\ker f_c$ with two prescribed entries on one
+side zero and some selected entry on the opposite side nonzero.
+
+\begin{lemma}\label{lem:frame}
+On $W\cap\ker f_c$ the entries indexed by $P$ can be prescribed
+freely. Any two distinct axes can be separated by a strong cut.
+Given $i$ and two axes $j,k$ different from $i$, possibly $j=k$,
+some admissible cut puts $i$ opposite both.
+\end{lemma}
+\begin{proof}
+Removing $p\in P$ leaves a nonzero vector of $W$ on which $f_c$
+and all remaining selected entries vanish. Its entry at $p$ is
+nonzero, so scaling and adding these vectors gives the first claim.
+By separation and $m_i\le n_i-1$ we have
+\[
+ m+\epsilon\ge h>B_0,\qquad m\ge8,\qquad 2m_i+2\le m .
+\]
+A set of axes of weight less than three can be enlarged to one
+side of a strong cut while keeping any one specified outside
+axis outside. Indeed, even omitting that axis leaves enough
+weight. Add axes until the weight first reaches three. At that
+step the weight is at most $2+(m/2-1)\le m-3$.
+Starting with $\{i\}$ and keeping $j$ outside gives separation.
+If $m_i\ge3$ the singleton already works.
+
+For the last claim start with $A=\{j,k\}$ and keep $i$ outside.
+Enlarge as above if $m_A+\epsilon<3$. Otherwise $A$ already gives
+an admissible cut, since
+$m_{A^c}+\epsilon\ge h-2(N-1)\ge3$.
+\end{proof}
+
+\begin{lemma}\label{lem:pair-rule}
+On every admissible cut $I\mid J$ there are functions $a_I,a_J$
+on words supported in the respective sides, both equal to one at
+$c$, such that on $W$
+\begin{equation}\label{eq:pair-rule}
+ f_{xy}=a_I(x)f_y+a_J(y)f_x-a_I(x)a_J(y)f_c
+\end{equation}
+whenever $x$ is supported in $I$ and $y$ in $J$.
+\end{lemma}
+\begin{proof}
+The column of $F_I(w)$ indexed by $c|_J$ varies in dimension at
+least $m_I+\epsilon$. Indeed, when $f_c=0$ we can prescribe
+$m_I$ entries independently by Lemma~\ref{lem:frame}.
+If $\epsilon=1$, a column with nonzero central entry supplies
+one further direction. The corresponding row varies in dimension
+at least $m_J+\epsilon$. Both dimensions are at least three and
+one is at least four, since $m\ge8$.
+
+The linear family $F_I(W)$ contains zero, is irreducible over the
+infinite field $K$ and has pairwise differences of rank at most
+two. The proof of Lemma~\ref{lem:matrix-family} uses the rank
+assumption on the span only to ensure these two support bounds
+and to exclude \eqref{eq:compression} at the end. Here we stop
+before that exclusion. Taking zero as the translation point, we
+obtain either a matrix center or containment in \eqref{eq:compression}. To exclude a center,
+choose $p,q\in P$ on opposite sides. By Lemma~\ref{lem:frame}
+take $w\in W$ with $f_c(w)=0$ and $f_p(w)=f_q(w)=1$.
+On the two rows and columns determined by these changes,
+subtracting a fixed matrix from $F_I(tw)$ gives a minor with
+leading term $-t^2$. It cannot vanish for every $t\in K$.
+
+We are left with matrices of the form $a u\ts+z b\ts$ for
+fixed $a,b$. If the base entry of $a$ vanished, the base row
+would lie in the line spanned by $b\ts$. The base column
+similarly excludes a zero base entry of $b$. Normalize both
+entries to one and call the resulting vectors $a_I,a_J$.
+Substitution gives \eqref{eq:pair-rule}.
+\end{proof}
+
+\subsection{Agreement across cuts}
+
+\begin{lemma}\label{lem:align}
+There are vectors $v_i$ with $v_i(c_i)=1$ such that on every
+admissible cut, for each single change $p$ on an axis $i\in I$,
+we have $a_I(p)=v_i(p_i)$.
+\end{lemma}
+\begin{proof}
+First let $p\in P$. Suppose two cuts both put some $q\in P$
+opposite $p$. In \eqref{eq:pair-rule} for $pq$ take a vector with
+$f_c=f_p=0$ and $f_q=1$. The value of $f_{pq}$ gives the same
+coefficient of $p$ on both cuts. In general choose a selected
+change opposite $p$ on each cut. There are at least two on each
+opposite side. By Lemma~\ref{lem:frame} an intermediate admissible
+cut puts both chosen changes opposite $p$. Compare with that cut
+twice.
+
+Now allow $p$ outside $P$. If $q\in P$ is opposite $p$ on
+both cuts, take $f_c=0$ and $f_q=1$. The term involving $f_p$
+in \eqref{eq:pair-rule} has the same coefficient on both cuts
+by the first step applied to $q$. Subtracting gives agreement
+for $p$. The same intermediate cut argument finishes the
+comparison. Every axis occurs on a strong cut by
+Lemma~\ref{lem:frame}, so these common values define the
+remaining entries of $v_i$.
+\end{proof}
+
+\begin{lemma}\label{lem:multiplicative}
+On a strong cut $I\mid J$, every word $u$ supported in $I$ satisfies
+$a_I(u)=v(u)$.
+\end{lemma}
+\begin{proof}
+Induct simultaneously for all strong cuts on the size of the
+support. Normalization and Lemma~\ref{lem:align} give sizes zero
+and one. Otherwise separate two changed axes by another strong
+cut $B\mid C$. Write $u=xy$ for its nonempty changes on $B,C$
+respectively. Both $x$ and $y$ are supported in $I$.
+
+Since $m_J\ge3$, Lemma~\ref{lem:frame} gives $w\in W$ with
+\[
+ f_c(w)=f_x(w)=f_y(w)=0,\qquad f_p(w)\ne0
+\]
+for some $p\in P$ on $J$. Indeed, take a linear combination of
+the $m_J$ vectors realizing the coordinate units on that side
+with $f_c=0$. The two further linear conditions leave a nonzero
+choice of coefficients. Evaluate all forms below at $w$.
+The cut $B\mid C$ gives $f_u=0$. Interchanging $B,C$ if needed,
+put $p$ on $C$. Applying \eqref{eq:pair-rule} on $I\mid J$,
+then $B\mid C$, then $I\mid J$ again gives
+\[
+ a_I(u) f_p=f_{up}=a_B(x) f_{yp}=a_B(x)a_I(y) f_p .
+\]
+Cancel $f_p$ and apply induction to $x$ and $y$. Their supports
+are disjoint, giving $v(x)v(y)=v(u)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:large-low}]
+For $w\in W$ take the element of $\mathcal T(v)$ matching it on
+$B(c)$ by Lemma~\ref{lem:tangent}. On every strong cut the two
+tensors obey the same formula \eqref{eq:tangent-rule} by
+Lemmas~\ref{lem:pair-rule} and~\ref{lem:multiplicative}.
+Every support of size at least two splits into two nonempty
+parts on some strong cut by Lemma~\ref{lem:frame}. Induction on
+support size therefore gives equality at every word.
+\end{proof}
+
+\section{Attaining the maximum}\label{sec:attain}
+
+Let $K$ be infinite. For the affine maximum we assume $d\ge3$
+and $n_i\ge2$. We exhibit irreducible families satisfying \eqref{eq:B} without a
+center. To prove the lower bound it suffices to exhibit at least
+as many independent directions as the corresponding term in
+\eqref{eq:cap}.
+
+\begin{lemma}\label{lem:moving-minor}
+Suppose a fixed two-by-two submatrix on a fixed cut takes the
+values $\left(\begin{smallmatrix}0&t\\ t&0\end{smallmatrix}\right)$
+on members of $S$ for every $t\in K$. Then $S$ has no center.
+\end{lemma}
+\begin{proof}
+After subtracting the same two-by-two matrix for every $t$, the
+determinant is a polynomial in $t$ with leading term $-t^2$.
+It cannot vanish on all of $K$.
+\end{proof}
+
+\begin{proposition}\label{prop:tangent}
+There is an irreducible family satisfying \eqref{eq:B} without a center and with $\dim W\ge1+\sum_i(n_i-1)$.
+\end{proposition}
+\begin{proof}
+Take all tensors supported on words which are nonzero on at most
+one axis. This is a linear image of affine space, hence irreducible,
+and contains zero and each of the $1+\sum_i(n_i-1)$ indicated
+coordinate vectors. Across any cut every difference is supported
+on the union of the all-zero row and the all-zero column, so has
+rank at most two. Choose two axes on opposite sides and a nonzero
+letter on each. Set the two corresponding one-axis entries equal
+to $t$ and all remaining entries to zero. Together with the zero
+indices this gives the submatrix in Lemma~\ref{lem:moving-minor}.
+\end{proof}
+
+\begin{proposition}\label{prop:product}
+There is an irreducible family satisfying \eqref{eq:B} without a center and with $\dim W=4N$.
+\end{proposition}
+\begin{proof}
+Choose an axis $i$ of dimension $N$ and two further axes $j,k$.
+Use only two letters on each of $j,k$, including zero. Fix every
+other axis outside these three at the zero letter. On this block
+take all tensors with entries
+\[
+            u_a M_{bc}\qquad (u\in K^N,\ M\in\Mat),
+\]
+and extend by zero. This polynomial image is irreducible, and it
+contains zero and all $4N$ coordinate vectors on the block.
+Since it is supported on just these coordinates, $h=4N$.
+When $j,k$ are together each tensor has rank at most one on the
+cut, so a difference has rank at most two. When they are separated,
+the side away from $i$ has at most two supported indices.
+Taking $u$ with all entries one and varying $M$ as in
+Lemma~\ref{lem:moving-minor} on the cut isolating $j$ excludes
+a center. If $N\ge3$, the cut isolating $i$ detects.
+In the span of the block take the sum of three coordinate units
+with distinct $i$ indices and distinct pairs of $j,k$ indices.
+They give a three-by-three identity submatrix.
+\end{proof}
+
+In Section~\ref{sec:four} the rank bound forced the determinant
+identities on an open subset. For the final example we verify those
+identities directly and use Lemma~\ref{lem:det-relation} to recover
+the rank bound on both crossed cuts.
+
+\begin{proposition}\label{prop:four}
+For $d\ge4$ there is an irreducible family satisfying \eqref{eq:B} without a center and with $\dim W\ge9$.
+\end{proposition}
+\begin{proof}
+Use two letters on each of four chosen axes, indexed by $0,1$,
+and fix all other axes at the zero letter. On the block put
+\[
+       X(P)_{abcd}=\frac{P_{ab}P_{cd}}{\det P},
+               \qquad P\in\Mat,\quad\det P\ne0,
+\]
+extending by zero. This is the image of the nonempty determinant
+open set under a rational formula with nonvanishing denominator.
+It is irreducible by Lemma~\ref{lem:irred}.
+
+On $12\mid34$ the selected block of each point has rank at most
+one. Thus a difference has rank at most two, also after extension
+by zero.
+On the cut $13\mid24$ its matrix on the block is $P\otimes Q$
+with $Q=P/\det P$. We have $\det P\det Q=1$ and
+$Q^{-1}=\adj P$. The polar form $\beta$ is unchanged under
+applying the adjugate to both arguments, by its entry formula.
+Thus \eqref{eq:product} and \eqref{eq:polar} hold for two such
+points. Lemma~\ref{lem:det-relation} bounds the rank of the
+difference by two. On $14\mid23$ replace $Q$ by $Q\ts$ and
+use invariance of $\beta$ under transpose. Every remaining cut,
+up to reversal and the fixed axes, has a side with at most two
+supported indices. This proves \eqref{eq:B}.
+
+To measure directions, write $p=\operatorname{vec}(P)$ in the
+order $00,01,10,11$ and put $Z(P)=pp\ts/\det P$ for invertible
+$P$. This is the selected four-by-four block on $12\mid34$.
+The span of the differences of the $Z(P)$ contains
+\[
+           Y(P)=pp\ts-(\det P)Z(I_2)
+\]
+for every $P$, including singular matrices. Indeed this is immediate
+for invertible $P$, and membership in the span is a closed condition
+on the polynomial entries of $Y(P)$. Use density of the determinant
+open set.
+
+Take the four matrix units and all sums of two distinct units
+except the pair $\{00,11\}$. The nine values of $Y$ are linearly
+independent. For each chosen pair the corresponding off-diagonal
+entry singles out its coefficient, since $Z(I_2)$ has no
+off-diagonal entries except at the omitted pair and its reverse.
+The four diagonal entries then recover the four remaining
+coefficients. Restriction to this block is linear, proving the
+lower bound.
+
+The four matrices $Y(E_{ab})$ for $a,b\in\{0,1\}$ sum to $I_4$. Thus the matrix family $Z(P)$
+has a direction of rank four and its only matrix center is zero by
+Lemma~\ref{lem:matrix-unique}. Any tensor center must therefore
+vanish on this block. But for $P=I_2$, fixing $c=d=0$ gives $I_2$
+on the first two axes even after subtracting that center. This
+contradicts rank at most one on the cut isolating the first axis.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:affine}]
+For $\rho\le2$ apply Proposition~\ref{prop:low} to $W$ and use
+$M_0\le M$ since $N\ge2$.
+Otherwise choose a detecting cut. Without a matrix center,
+Proposition~\ref{prop:no-cut} gives $\dim W\le9$. If $d=3$,
+one side has a single active axis $i$ of support dimension three,
+so $3=s_i\le n_i\le N$ and $9\le4N$.
+With a matrix center, Proposition~\ref{prop:with-cut} gives
+$\dim W\le4N$ unless four axes are active. In that case
+Proposition~\ref{prop:nine} gives $\dim W\le9$. This establishes
+the upper bound over any field. Over an infinite field, choose a
+largest term of \eqref{eq:cap} and apply the corresponding one of
+Propositions~\ref{prop:tangent}, \ref{prop:product} and~\ref{prop:four}.
+\end{proof}
+
+\subsection{Realizing every exceptional format}
+
+\begin{proposition}\label{prop:product-block}
+Each list of effective dimensions in Theorem~\ref{thm:centers}
+occurs over every infinite field for an irreducible family
+satisfying \eqref{eq:B} with $\rho\ge3$ and no center.
+\end{proposition}
+
+It remains to construct the matrix example. Starting with
+alternating matrices ensures the desired rank bound on differences.
+A fractional change of coordinates enlarges their affine span
+while preserving that bound.
+
+\begin{proposition}\label{prop:three-by-three}
+Over any infinite field there is an irreducible family of
+three-by-three matrices with full affine span, all differences
+of rank at most two and no matrix center.
+\end{proposition}
+\begin{proof}
+Use the matrices
+\[
+ A=\begin{pmatrix}0&-z&y\\ z&0&-x\\-y&x&0\end{pmatrix},
+ \qquad C=\begin{pmatrix}0&1&0\\0&0&0\\0&0&1\end{pmatrix}.
+\]
+Both $I_3+AC$ and $I_3+CA$ have determinant $g=1+z-xy$.
+On $g\ne0$ form the irreducible image
+$X(A)=(I_3+AC)^{-1}A=A(I_3+CA)^{-1}$.
+
+The choice of coordinates comes from the graph $w=Av$, which lies
+on the quadric $v\ts w=0$ by alternation. For planes on a quadric
+fourfold over $\mathbb C$, see Coskun and
+Riedl~\cite[Example~3.10 and Proposition~3.11]{CR}.
+The shear $u=v+Cw$ has inverse $v=u-Cw$. When $g\ne0$ it takes
+$w=Av$ to $w=X(A)u$. Indeed, $w=Av$ gives $u=(I_3+CA)v$,
+and conversely $w=X(A)u$ gives $(I_3+AC)w=Au$ and hence $w=Av$.
+
+For two parameters the identity
+\[
+ (I_3+AC)(X(A)-X(B))(I_3+CB)=A-B
+\]
+follows by multiplication. The right side has zero determinant
+even in characteristic two. Moreover
+\[
+ gX(A)=\begin{pmatrix}
+ y^2&-xy-z-z^2&y+yz\\
+ z-xy&x^2&-x\\
+ -y&x+xz&-xy
+ \end{pmatrix}.
+\]
+The entries span the nine monomials of degrees one and two.
+Read $xy,x,y$ from the negatives of the last, middle right and
+bottom left entries, then recover $z$ from the middle left and the
+remaining monomials by subtraction. A linear functional vanishing
+on the image gives a polynomial identity after multiplication by
+$g$ and hence is zero. As $X(0)=0$, the affine span is full.
+
+A matrix center $H$ would have rank at most one because zero
+belongs to the family. Deleting row and column $i$ from $A$
+gives the principal minors $x^2,y^2,z^2$ for $i=0,1,2$,
+respectively. For $A\ne0$ one is nonzero. Thus $A$ has rank two in every characteristic.
+For $g\ne0$ we have $\Col X(A)=\Col A$ by the invertible
+right multiplier, so $X(A)$ also has rank two when $A\ne0$. Since $X(A)=H+(X(A)-H)$ is a sum of two
+matrices of rank at most one, $\Col H\subseteq\Col X(A)=\Col A$
+whenever $A\ne0$. The three choices
+$(1,0,0),(0,1,0),(0,0,t)$ with $t\notin\{0,-1\}$ give the
+three coordinate planes. Their intersection is zero. Thus $H=0$,
+which fails at each of the three points.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:product-block}]
+Proposition~\ref{prop:three-by-three} gives $(3,3)$ and $\rho=3$.
+Use Proposition~\ref{prop:product} in format $(m,2,2)$, $m\ge3$.
+Its directions fill the entire block, so all three supports are
+full. The largest rank on the $m\times4$ cut is $\min(m,4)$,
+attained by a rectangular matrix with an identity block of that
+size. The other cuts have rank at most two. Finally use
+Proposition~\ref{prop:four} on four binary axes. Its detecting
+direction and the list in Theorem~\ref{thm:centers} force all
+four axes to be active.
+\end{proof}
+
+\section{Rigidity in four active factors}\label{sec:rigid}
+
+Write $\mathcal V$ for the model in Proposition~\ref{prop:four},
+on the four binary axes alone. On the cut $12\mid34$ it consists
+of the matrices $Z(P)=pp\ts/\det P$ with $p=\operatorname{vec}(P)$,
+$\det P\ne0$. We now show that this example explains the top
+two dimensions in the four-axis case.
+
+\begin{theorem}[Four-factor rigidity]\label{thm:four-rigid}
+Let $S$ be irreducible, satisfy \eqref{eq:B} and have no center.
+If $e=4$, $\rho\ge3$ and $h\ge8$, then, after translation,
+restriction to the active supports, a permutation of the axes and
+changes of bases, $S$ is contained in $\mathcal V$.
+\end{theorem}
+
+Here restriction means removing fixed factors and reading each
+two-dimensional support in a basis. We work with the original
+coordinates until the choice of cut is settled. We will choose a
+detecting cut with a matrix center and a full four-dimensional
+support on one side. This allows the determinant relations of
+Lemma~\ref{lem:reduce} to determine a single linear map between
+the two sides.
+
+\begin{lemma}\label{lem:full-side}
+Under the hypotheses of Theorem~\ref{thm:four-rigid} there is a
+detecting cut $A\mid B$ with a matrix center and $s_A=4$.
+\end{lemma}
+\begin{proof}
+Take any detecting cut. By Section~\ref{sec:delete}, each side has
+two active axes of support dimension two, and each side support
+has dimension three or four. If either dimension is four,
+Lemma~\ref{lem:matrix-family} gives the assertion after orienting
+the cut. Suppose both are three.
+
+Divide each side into two blocks as in Lemma~\ref{lem:grid}.
+Project the leads of $W$ onto each block and each side. For any
+set of axes $I$ the number of projected words is at most $s_I$.
+Indeed, fixing the complementary letters at a lead gives a slice
+in $U_I$ whose lead is the projected word, as in
+Lemma~\ref{lem:side}. Thus each block uses at most two letters
+(here a letter records all indices on that block). Each side
+uses at most three pairs. As there are at least eight words by
+Lemma~\ref{lem:leads}, both sides use exactly three pairs.
+Name the letters independently so that $11$ is missing on
+each side.
+
+Crossing from $ab\mid cd$ to $ac\mid bd$ gives the nine cells
+in Figure~\ref{fig:board}. At most one cell is lost, so at least
+three of the four filled circles remain. They lie in distinct
+rows and columns. Thus the cut detects
+by Lemma~\ref{lem:matching}. Its proof uses only this cut and
+allows one-dimensional factors.
+
+One whole projection still has size four.
+Indeed every row meets column $00$ and every column meets row $00$.
+To lose both a row and a column by deleting one cell would require
+that cell to be $(00,00)$, whose row and column have other cells.
+Thus one side has support dimension at least four, hence four
+by Lemma~\ref{lem:drop}. Apply Lemma~\ref{lem:matrix-family}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.67cm,y=.58cm,font=\small]
+  \draw[gray] (0,0) grid[xstep=.67cm,ystep=.58cm] (4,4);
+  \foreach \i/\t in {0/00,1/01,2/10,3/11}{
+    \node at (\i+.5,4.48) {$\t$};
+    \node at (-.62,3.5-\i) {$\t$};
+  }
+  \node at (2,5.2) {$bd$};
+  \node at (-1.7,2) {$ac$};
+  \foreach \i/\j in {0/0,0/1,0/2,1/0,2/0}
+    \draw[thick] (\i+.5,3.5-\j) circle (2.1pt);
+  \foreach \i in {0,...,3}
+    \fill[ink] (\i+.5,\i+.5) circle (2.4pt);
+  \node[anchor=west,align=left] at (5.2,3.1)
+    {$ab,cd\in\{00,01,10\}$};
+  \fill[ink] (5.5,2) circle (2.4pt);
+  \node[anchor=west] at (5.9,2) {complementary pairs};
+  \draw[thick] (5.5,.95) circle (2.1pt);
+  \node[anchor=west] at (5.9,.95) {other allowed pairs};
+\end{tikzpicture}
+\caption{Changing the cut when both supports have dimension three.
+At least eight of the nine circles represent leads. Removing any
+one circle leaves a matching of size at least three and all four
+labels on at least one side.}\label{fig:board}
+\end{figure}
+
+\begin{lemma}\label{lem:graph}
+For the cut in Lemma~\ref{lem:full-side} and the open set of
+Lemma~\ref{lem:patch}, there is a linear isomorphism
+$\Phi:\Mat\to\Mat$ with
+\[
+     \Phi(P_x)=(\det P_x)Q_x,\qquad
+     \det\Phi(P)=c\det P\quad(P\in\Mat),
+\]
+where $c$ is the constant of Lemma~\ref{lem:reduce}.
+\end{lemma}
+\begin{proof}
+The $P_x$ span $\Mat$. Each is the nonzero reading of a column
+generating the residual column line. These lines together span
+at least the column support of the differences on $S^\circ$,
+which has dimension four by Lemma~\ref{lem:closure}.
+Put $R_x=(\det P_x)Q_x=c\adj(Q_x^{-1})$. By
+Lemma~\ref{lem:reduce} and invariance of $\beta$ under adjugation,
+\[
+ \det R_x=c\det P_x,\qquad
+ \beta(R_x,R_y)=c\,\beta(P_x,P_y).
+\]
+On the span of the pairs $(P_x,R_x)$ the second equality holds
+by bilinearity. An element $(P,0)$ of this span therefore has
+$\beta(P,P_x)=0$ for every $x$, so $P=0$ by nondegeneracy.
+The second projection is injective and the first is surjective.
+Consequently both are isomorphisms. The span is the graph of a
+linear map $\Phi$ as claimed. The determinant identity extends
+from generators to scalar multiples by homogeneity and to sums
+by the polar identity. In characteristic two the polar identity
+alone would leave the values on generators undetermined. Indeed,
+adding $P_{11}$ to $P_{00}$ changes the determinant by $P_{11}^2$,
+whose polar form vanishes in characteristic two.
+\end{proof}
+
+\begin{lemma}\label{lem:similarity}
+Every linear isomorphism $\Phi$ of $\Mat$ with
+$\det\Phi(P)=c\det P$ for a fixed $c\ne0$ has the form
+$P\mapsto LPR$ or $P\mapsto LP\ts R$ for invertible $L,R$.
+\end{lemma}
+\begin{proof}
+Factor the two rank-one images of $E_{00},E_{11}$ as $uv\ts,wt\ts$.
+Take $L=[\,u\ \ w\,]$ and let $R$ have rows $v\ts,t\ts$.
+As $LR=\Phi(I_2)$ has determinant $c$, the map
+$P\mapsto L^{-1}\Phi(P)R^{-1}$ preserves determinant and fixes
+both diagonal units. Comparing determinants before and after adding
+each such unit shows that both diagonal entries are unchanged.
+The product of the off-diagonal entries is therefore unchanged too.
+The two off-diagonal units must map to multiples of different
+off-diagonal units. Their sum shows that the multipliers are
+reciprocals. Conjugation by a diagonal matrix and, if needed,
+transposition realize precisely these actions.
+\end{proof}
+
+\begin{lemma}\label{lem:model}
+In the $12\mid34$ coordinates the model $\mathcal V$ is the
+solution set of
+\[
+     Y=Y\ts,\qquad \rk Y\le1,\qquad Y_{00,11}-Y_{01,10}=1.
+\]
+Over an infinite field its direction space on the crossed cut
+$13\mid24$ is the tensor product of two spaces of symmetric
+two-by-two matrices.
+\end{lemma}
+\begin{proof}
+The equations hold on $Z(P)$. Conversely, a solution has a
+nonzero diagonal entry $Y_{ii}$, since otherwise the principal
+two-by-two minors give $Y_{ij}^2=0$ for all $i,j$. With $p$ the
+$i$th column, one has $Y=pp\ts/Y_{ii}$. The last equation gives
+$\det P=Y_{ii}$, where $\operatorname{vec}(P)=p$.
+This reconstruction uses no square root.
+
+Subtract the fixed array with ones at $(00,11)$ and $(11,00)$
+and zeros elsewhere. The resulting entry at $(ab,cd)$ depends
+only on the integer sums $a+c$ and $b+d$. The only ambiguous
+products in $P_{ab}P_{cd}$ are $P_{00}P_{11}$ and $P_{01}P_{10}$,
+and division by $\det P$ makes their difference one.
+Each symmetric two-by-two matrix is a function of the sum of
+its indices. Conversely, the indicators of the three sums
+$0,1,2$ are symmetric matrices. Their products expand any
+function of the two sums, so these arrays form precisely the
+stated tensor product. All nine pairs of sums occur. Thus the
+space has dimension nine, and Proposition~\ref{prop:four}
+supplies nine independent directions when $K$ is infinite.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four-rigid}]
+Take the matrix center $D$ supplied by Lemma~\ref{lem:full-side},
+viewed as a tensor. By Lemma~\ref{lem:split-support}, the residuals
+lie in the product of the supports on the two sides. To see how
+to recover them, take a direction nonzero at a word $b$. On each
+inactive axis normalize the fixed vector to have value one at
+its letter in $b$. On either side of the cut the two readings
+on each binary support give an isomorphism to $K^2$. The inverse
+images of the two coordinate vectors give independent columns.
+For a support that includes fixed axes, evaluating those columns
+at the fixed letters in $b$ removes the fixed vectors. Multiplying
+back by their entries recovers the original columns.
+
+On $S^\circ$, Lemmas~\ref{lem:cross} and~\ref{lem:graph}
+give the selected entries of $x-D$ as
+\[
+                (P_x)_{ab}\,\Phi(P_x)_{cd}/\det P_x .
+\]
+By Lemma~\ref{lem:similarity}, applying $\Phi^{-1}$ to the second
+pair amounts to basis changes and possibly exchanging the last two
+axes. The resulting array belongs to $\mathcal V$. By
+Lemma~\ref{lem:model} membership is closed, so the same translation
+and transformations work on all of $S$. In the reverse direction,
+write $J_1,\dots,J_4$ for the four column pairs just constructed.
+If $\Phi(P)=LPR$, one reconstructs each residual from $Z(P)$
+by applying $J_1,J_2,J_3L,J_4R\ts$ on its four axes and inserting the
+fixed vectors. For $\Phi(P)=LP\ts R$ first interchange the last
+two axes. In either case the same embeddings work for every point.
+\end{proof}
+
+\begin{proposition}\label{prop:four-converse}
+Let $S$ be any subfamily of $\mathcal V$, allowing linear
+embeddings of the four factors, insertion of fixed nonzero
+factors, permutation of axes and translation. Then $S$ satisfies
+\eqref{eq:B}. Over an infinite field, if $h=9$, then $S$ has
+no center and its direction space in model coordinates is the
+one in Lemma~\ref{lem:model}. Neither assertion requires
+irreducibility.
+\end{proposition}
+\begin{proof}
+The rank calculation in the proof of Proposition~\ref{prop:four}
+works over any field. It gives \eqref{eq:B} on the whole model
+and hence on every subfamily. The operations preserve the rank bound
+on corresponding cuts. A center in the ambient space would give one
+in model coordinates by undoing the translation and permutation,
+applying left inverses on the four factors and contracting each
+fixed factor with a functional taking value one on it.
+
+This retraction shows that the embedding is injective on
+directions. Thus for $h=9$ the direction space in model coordinates
+has dimension nine. It lies in that of $\mathcal V$ and hence
+equals it. In particular $I_4$
+is a direction on $12\mid34$. By Lemma~\ref{lem:matrix-unique}
+zero is the unique matrix center on that cut. Yet every model point
+has a slice proportional by a nonzero scalar to the invertible $P$,
+obtained by fixing the second pair at a nonzero entry of $P$.
+Thus zero cannot be a tensor center.
+\end{proof}
+
+\subsection{Both sides of the threshold}
+
+We give examples over any infinite field. We will compute their
+spans by keeping track of the coefficients after clearing one
+denominator.
+
+\begin{lemma}\label{lem:chart}
+Let $m_i$ be distinct monomials in finitely many variables,
+$f=\sum_i d_i m_i\ne0$, and on $f\ne0$ let
+\[
+              f(t)(Y(t)-Z)=\sum_i m_i(t)C_i
+\]
+for a fixed $Z$ and fixed arrays $C_i$. If $C_j=0$ for some
+$j$ with $d_j\ne0$, the directions of this image span exactly
+$\Span\{C_i\}$.
+\end{lemma}
+\begin{proof}
+Every difference belongs to that span. A linear functional $\ell$
+annihilating all differences has constant value $b$ on the image.
+Clearing the denominator and comparing coefficients gives
+$\ell(C_i)=d_i(b-\ell(Z))$, since the domain is dense in affine
+space over the infinite field. The $j$th equation forces
+$b=\ell(Z)$, giving the reverse inclusion by duality.
+\end{proof}
+
+\begin{proposition}\label{prop:eight}
+There is an irreducible subfamily of $\mathcal V$ with $h=8$,
+$\rho\ge3$, four active axes and no center.
+\end{proposition}
+\begin{proof}
+Take $P=\left(\begin{smallmatrix}1&t\\u&t^2\end{smallmatrix}\right)$
+with $f=t^2-tu\ne0$. Since $\det P=f$, pairing $P$ with
+$f^{-1}P$ gives exactly $Y=Z(P)\in\mathcal V$. The image is
+irreducible by Lemma~\ref{lem:irred}. Take $Z$ in
+Lemma~\ref{lem:chart} to have ones at $(00,11),(11,00),(01,01)$
+and zeros elsewhere. Then $f(Y-Z)$ has zero coefficient of $t^2$.
+Its other monomials are
+\[
+        1,\quad t,\quad u,\quad tu,\quad t^3,\quad u^2,\quad
+        t^2u,\quad t^4 .
+\]
+The entries at $0000,0001,0010,0110,0111,1010,1011,1111$
+respectively read off these monomials. Their coefficient arrays
+are independent, so $h=8$. The sum of the coefficients of
+$1,u^2,t^4$ is $\operatorname{diag}(1,0,1,1)$, which detects.
+The matrix center is uniquely zero on this cut, and no point
+is simple. Theorem~\ref{thm:centers} leaves only the four-axis
+format in these ambient dimensions.
+\end{proof}
+
+\begin{proposition}\label{prop:seven}
+There is an irreducible family satisfying \eqref{eq:B}, with
+$h=7$, $\rho\ge3$, four active axes and no center, for which no
+combination of translations, basis changes and axis permutations
+gives a subfamily of $\mathcal V$.
+\end{proposition}
+\begin{proof}
+For $a,c\in K$ and $b\in K^\times$ put
+\[
+   P=\begin{pmatrix}a&1\\b&0\end{pmatrix},\quad
+   Q=\begin{pmatrix}c&1\\ b^{-1}&0\end{pmatrix},\qquad
+   X_{ijkl}=P_{ij}Q_{kl}.
+\]
+The image is irreducible. On $12\mid34$ the outer products have
+rank one since $X_{0101}=1$. Thus differences have rank at most
+two. The block on rows and columns $00,01,10$ is
+\[
+          \begin{pmatrix} ac&a&a/b\\ c&1&1/b\\bc&b&1\end{pmatrix},
+\]
+with all other entries zero. Clear the denominator $b$ after
+subtracting the two constant entries. The seven remaining
+monomials are distinct and none equals $b$. Lemma~\ref{lem:chart}
+gives precisely the seven corresponding matrix units as a basis
+of the direction space. Their span contains the permutation
+matrix on this block interchanging the last two indices. Thus
+the cut detects and its only matrix center is zero. Every point
+has an invertible slice $P$, so there is no tensor center.
+
+For the crossed cuts, $\det P\det Q=1$ and
+\[
+        R=(\det P)Q=\begin{pmatrix}-bc&-b\\-1&0\end{pmatrix}.
+\]
+For two parameter values the entry formula gives
+$\beta(R,R')=-(b+b')=\beta(P,P')$. Since $R=\adj(Q^{-1})$,
+Lemma~\ref{lem:det-relation} gives the rank bound on $13\mid24$.
+Transposing the $Q$ factors gives it on $14\mid23$ as well.
+The other cuts have a side of dimension at most two. Again
+Theorem~\ref{thm:centers} implies that all four axes are active.
+
+Finally the directions include the unit at the all-zero word
+and the four units indexed by a single $1$. Fix any permutation
+of the axes and choose the single $1$ that moves to axis three.
+The corresponding unit and the all-zero word's unit have the
+same left factor on $12\mid34$. After any changes of bases their
+images $Z,H$ still have a common left factor and are independent.
+Translation has no effect on directions. Thus
+$Z_{ab}H_{cd}=Z_{cb}H_{ad}$ for all indices. In a subfamily
+of $\mathcal V$ both matrices would be symmetric. Applying this
+identity again after transposing gives $Z_{ab}H=H_{ab}Z$.
+An entry with $Z_{ab}\ne0$ yields a contradiction.
+\end{proof}
+
+\section{Equality for the affine span}\label{sec:equality}
+
+Throughout this section $K$ is infinite, $d\ge3$ and $n_i\ge2$.
+We describe the entire affine hull and the restrictions on a family
+inside that hull. In particular, spanning a model affinely does
+not require Zariski density in it.
+
+\begin{theorem}\label{thm:equality}
+Let $S$ be irreducible. Then $S$ satisfies \eqref{eq:B}, has no
+center and has $h=M$ if and only if at least one of the following
+descriptions holds. We allow translation, a choice of bases in
+each factor, permutation of the axes and fixed nonzero factors on
+unused axes.
+\begin{enumerate}
+\item \emph{Tangent space.} $M=T$ and $S$ spans a Segre tangent
+space $\mathcal T(v)$ affinely.
+\item \emph{Three factors.} $M=4N$ with $N\ge3$. The family spans
+the full $N\times2\times2$ block affinely, lies in
+\[
+    \{u\otimes P\mid u\in K^N,\ P\in\Mat\},
+\]
+and contains such a tensor with $u\ne0$ and $\det P\ne0$.
+\item \emph{Four factors.} $M=9$, so $N=2$ and $4\le d\le8$.
+The family lies in $\mathcal V$ and spans its nine-dimensional
+affine hull. In the crossed ordering its direction space is the
+tensor product of two spaces of symmetric $2\times2$ matrices.
+\item \emph{The full binary three-factor space.} $M=8$, so
+$d=3$ and all $n_i=2$. The family spans the ambient space affinely
+and lies in no translate of the cone of simple tensors.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The formula for $M$ gives $M\ge8$. Equality requires $N=2$ and
+$d=3$, and these suffice. In that format each cut has a side
+of dimension at most two, so \eqref{eq:B} holds for the entire
+space. This proves the last case. Full affine span alone would
+not suffice. The whole space has no center because it contains a
+translate by any proposed center of a nonsimple tensor. The cone
+of simple tensors also spans the space, since it contains zero
+and all the coordinate tensors, but has center zero. Both families
+are irreducible, the latter by the product parametrization.
+All three axes are active for a spanning family, so
+Theorem~\ref{thm:recover} tests the last requirement.
+
+Suppose now $M>8$. Then $M>B_0$, since $M\ge4N$.
+If $h=M$ and $\rho\le2$, Theorem~\ref{thm:large-low} places $W$
+in one tangent space. Its dimension is $T\le M$, so $M=T$ and
+$W$ equals that space. Conversely $M=T$ implies $M>8$, since
+$T=4$ in the binary three-factor format. A family with this
+direction space satisfies \eqref{eq:B} by Lemma~\ref{lem:tangent}.
+A center would contradict Corollary~\ref{cor:centered-low}.
+
+For the remaining necessity suppose $\rho\ge3$, $S$ satisfies
+\eqref{eq:B}, $S$ has no center and $h=M$. Apply
+Theorem~\ref{thm:centers}. The format $(3,3)$ would give
+$h\le9<4N$. Consider $(2,2,m)$, $m\ge3$. The support bound
+\[
+                     M=h\le4m\le4N\le M
+\]
+forces $m=N$ and $W$ equals the whole support block. Indeed, in
+bases adapted to the singleton supports, any direction vanishes
+outside the product of the supported coordinates. This product
+has exactly $4N$ coordinates.
+
+After removing inactive axes, a detecting cut must separate the
+$N$-dimensional factor from the two binary factors. The support
+dimensions on its two sides are $N$ and $4$ because the block is
+full. Proposition~\ref{prop:no-cut} therefore forces a matrix
+center on that cut. Subtract it. The residuals are supported in
+the block by Lemma~\ref{lem:split-support}, applied on both sides,
+and have the form $u\otimes P$. In the original small factors
+this means that the slice at letter $a$ of the large factor is
+$u_a A P B\ts$ with $A,B$ the two embeddings, apart from the
+fixed vectors. For $u\ne0$ reading a nonzero slice shows that
+the rank across the first small factor is $\rk P$. If every such
+$P$ were singular, all residuals would be simple.
+
+Conversely, for the three-factor description the difference of
+two points has rank at most two across the large factor. The
+other nontrivial cuts isolate binary factors after dropping fixed
+axes, giving \eqref{eq:B}. Since the family spans the block
+affinely, its directions fill the $N\times4$ matrix space.
+Indeed, the block consists of arbitrary slices $A P_a B\ts$
+with the fixed factors reinserted. The two column maps are
+injective, so the $N$ slices give $4N$ independent coordinates.
+A three-by-three identity block now gives a direction of rank
+three. The translated family has zero as a matrix center on this
+cut, and this center is unique by
+Lemma~\ref{lem:matrix-unique}. The stipulated point with
+$u\ne0$ and $\det P\ne0$ prevents zero from being a tensor center.
+
+Finally the format $(2,2,2,2)$ forces $d\ge4$ and $M=h\le9$,
+hence $M=9$. The formula for $M$ gives $N=2$ and then $T=d+1\le9$.
+Theorem~\ref{thm:four-rigid} gives the required containment and
+Proposition~\ref{prop:four-converse} gives the converse and
+the direction space. On corresponding cuts the allowed operations
+preserve the ranks of differences and of residuals measured from
+the transformed center. Indeed, the factor maps act by left and
+right multiplication, and their left inverses give the reverse
+inequality. Contract fixed factors as in Lemma~\ref{lem:fixed}.
+These same inverses pull back even a center outside the embedded
+space.
+\end{proof}
+
+\begin{corollary}\label{cor:ties}
+If $T=4N=M$ or $T=9=M$ with $d\ge4$, there are extremal
+families both with $\rho\le2$ and with $\rho\ge3$.
+These two families are inequivalent under translation, permutations
+of axes and changes of bases. For binary factors the only case of a tie between the tangent
+and four-factor descriptions is $d=8$.
+\end{corollary}
+\begin{proof}
+In both ties the tangent space itself gives $\rho\le2$.
+For $T=4N=M$ we have $N\ge3$, and the product family has a
+direction of rank at least three on the $N\times4$ cut.
+For $T=9=M$ with $d\ge4$, the quadratic model $\mathcal V$
+has a direction of rank four on $12\mid34$.
+Translations preserve the direction space.
+After the permutation, the basis changes and their inverses
+act by left and right multiplication on corresponding cuts,
+so the two rank conditions remain distinct. For binary factors the
+formula reduces to $M=8$ at $d=3$ and $M=\max\{d+1,9\}$
+thereafter. Thus the four-factor case alone occurs at $4\le d\le7$,
+both cases at $d=8$, and the tangent case alone at $d\ge9$.
+\end{proof}
+
+\section{Dimension of the closure}\label{sec:dimension}
+
+We now count independent parameters. Throughout this section
+$K$ is infinite, $d\ge3$ and $n_i\ge2$.
+For a nonempty subset $X$ of a finite-dimensional coordinate space
+write $K[X]$ for the ring of polynomial functions on $X$, so
+$\delta(X)=\dim_{\mathrm{Krull}}K[X]$. All closures remain in
+the space of $K$-points.
+
+\begin{lemma}\label{lem:dimension}
+Dimension is monotone under inclusion and unchanged by closure.
+In an irreducible set $X$ every nonempty open subset has dimension
+$\delta(X)$, and every subset of that dimension is dense.
+For any nonempty $X$, an image under rational formulas with
+nonvanishing denominators has dimension at most $\delta(X)$. An affine map
+injective on the affine hull of $X$ preserves dimension.
+In particular $\delta(S)\le h$, with equality precisely when
+$\overline S$ is the affine hull of $S$.
+\end{lemma}
+\begin{proof}
+Inclusions give quotient maps on coordinate rings, and closure
+does not change the vanishing ideal. On an irreducible set $X$,
+a product vanishing identically has a factor vanishing identically,
+so $K[X]$ is a domain. Every nonempty open subset is dense.
+For a nondense subset, the quotient map has nonzero kernel.
+A chain of primes of the quotient pulls back to a chain to which
+the zero ideal can be prepended, giving strict dimension drop.
+
+Recall why the dimension here is finite and equals the
+transcendence degree of the fraction field for irreducible $X$.
+By Noether normalization the finitely generated domain $K[X]$
+is integral over a polynomial subring. Incomparability preserves
+the lengths of prime chains under contraction. Lying over and
+going up lift chains in the other direction. The polynomial ring
+has dimension its number of variables, and the extension of
+fraction fields is algebraic.
+
+For irreducible $X$, substitution embeds the image's coordinate ring
+in the fraction field of $K[X]$. Indeed, after clearing denominators,
+vanishing on the image means precisely that the numerator is zero
+as a function on $X$. Comparing transcendence degrees proves the
+bound. For general $X$ decompose it into
+finitely many irreducible pieces by Noetherianity. The dimension
+of a union of two sets is the larger of their dimensions. Indeed,
+the vanishing ideal of the union is the intersection of their
+ideals, so the first prime in any chain over it contains at least
+one of them. This proves the bound for the whole image.
+In the affine case an inverse on the image of the affine hull
+extends to an affine map of the ambient spaces. Thus both
+inequalities hold. An affine space of linear dimension $h$ has
+coordinate ring a polynomial ring in $h$ variables, since $K$ is
+infinite. The last assertion follows by applying the density
+criterion inside the affine hull.
+\end{proof}
+
+\begin{lemma}\label{lem:cone}
+The cone $\Sigma$ of simple tensors is closed and irreducible.
+It has dimension $T$ and spans $V$.
+\end{lemma}
+\begin{proof}
+Closedness follows from Lemmas~\ref{lem:rank} and~\ref{lem:simple}.
+The cone is a polynomial image of the space of factors and scalars.
+It contains zero and every coordinate unit tensor.
+On the open set where the entry $s$ at a fixed word is nonzero,
+normalize each factor to have value one at the chosen letter.
+This gives $s$ and $\sum_i(n_i-1)$ free parameters.
+Conversely these normalized entries are read from the entries
+at words differing in one letter by dividing by $s$.
+Apply Lemma~\ref{lem:dimension} to both maps.
+\end{proof}
+
+\begin{lemma}\label{lem:rank-cone}
+The cone of $m$-by-$p$ matrices of rank at most $k$ is closed and
+irreducible. For $m,p\ge1$ and $k=1$ it has dimension $m+p-1$.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lem:rank} for closedness. Factoring through a
+basis of the column space and padding by zeros exhibits the cone
+as the image of matrix multiplication with inner dimension $k$.
+For rank one, a nonzero pivot together with the other entries in
+its row and column gives $m+p-1$ freely chosen coordinates with
+only the pivot required to be nonzero. Vanishing of the two-by-two
+minors recovers the remaining entries by division by that pivot.
+Apply Lemma~\ref{lem:dimension}.
+\end{proof}
+
+\begin{lemma}\label{lem:singular}
+The singular three-by-three matrices form an irreducible set
+of dimension eight. A nonempty subset of this singular locus
+whose pairwise differences are singular has dimension at most seven.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:rank-cone} and observe that the determinant
+cuts out a proper closed subset in dimension nine. Projecting
+away the bottom right entry covers the open set where the top
+left two-by-two minor is nonzero, since there the determinant
+equation solves for the missing entry. Thus the dimension is
+eight. If the subset were dense, the determinant of the difference
+would vanish on every pair of singular matrices by extending in
+each variable separately. But the difference of
+$\operatorname{diag}(1,1,0)$ and $\operatorname{diag}(0,0,1)$
+is invertible. The strict drop in Lemma~\ref{lem:dimension}
+gives the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dimension}]
+A family with center $D$ lies in $D+\Sigma$, so its dimension
+is at most $T$. Lemmas~\ref{lem:dimension} and~\ref{lem:cone}
+give exactly the stated equality criterion in this case.
+
+Suppose now that $S$ has no center. We first show that a detecting
+cut forces $\delta(S)<B_0$. On such a cut $A\mid B$, choose
+$s_A$ rows and $s_B$ columns separating the two supports.
+This reading is injective on $W$ by the argument of
+Lemma~\ref{lem:drop}, hence injective on each translate of $W$.
+By Lemma~\ref{lem:dimension} it preserves the dimension of the
+family after any fixed translation.
+
+If the cut has no matrix center, both supports have dimension
+three by Lemma~\ref{lem:matrix-family}. Subtract one member of
+$S$. By \eqref{eq:B} the resulting three-by-three matrices and
+all their differences are singular. Lemma~\ref{lem:singular}
+gives $\delta(S)\le7$. If there is a matrix center, subtract it
+instead. The readings then have rank at most one, yielding
+$\delta(S)\le s_A+s_B-1$ by Lemma~\ref{lem:rank-cone}.
+By Proposition~\ref{prop:with-cut} this is at most $7$ in the
+four-axis case, and at most $m+3$ in the three-axis case.
+For $3\le m\le N$ we have $m+3<\max\{2N,8\}$. This proves the
+strict inequality in both cases.
+
+With no detecting cut, the bound on linear spaces in
+Section~\ref{sec:low} gives $\delta(S)\le h\le M_0$.
+For equality both inequalities must be equalities, and the
+closure is the whole affine hull by Lemma~\ref{lem:dimension}.
+Conversely these conditions give $\delta(S)=M_0$.
+To attain $M_0$ without a center take a largest of the coordinate
+tangent space in Proposition~\ref{prop:tangent} and the two full
+blocks in Proposition~\ref{prop:low-examples}. Each is an
+irreducible linear space over $K$. If $T=M_0$ the cone $\Sigma$
+also attains $M_0$, with center zero.
+\end{proof}
+
+Table~\ref{tab:model-dim} shows why a sharp affine bound alone
+can give little information on the parameter count. In particular,
+for four binary factors the binary three-axis block has dimension
+eight, whereas $\mathcal V$ spans nine dimensions using just three
+parameters.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Full family & $\delta(S)$ & $h$\\
+\midrule
+Segre tangent space & $T$ & $T$\\
+Full $N\times2$ block & $2N$ & $2N$\\
+Full $2\times2\times2$ block & $8$ & $8$\\
+Product family of Proposition~\ref{prop:product} & $N+3$ & $4N$\\
+Four-axis model $\mathcal V$ & $3$ & $9$\\
+Matrix family of Proposition~\ref{prop:three-by-three} & $3$ & $9$\\
+\bottomrule
+\end{tabular}
+\caption{Dimension of the closure and dimension of the affine hull
+for the indicated models over an infinite field. Unused factors
+are fixed and nonzero.}\label{tab:model-dim}
+\end{table}
+
+The first three rows are linear spaces, and the product family
+is a copy of the rank-at-most-one cone of size $N\times4$.
+The two dimensions are unchanged by inserting fixed nonzero
+factors, since contraction gives a linear left inverse.
+Here $N$ and $T$ refer to the original format before any
+additional fixed factors are inserted.
+For $\mathcal V$, on $Y_{00,00}\ne0$ normalize $P_{00}=1$.
+The other three entries of $P$ vary subject to $\det P\ne0$,
+and $Y_{00,ab}/Y_{00,00}$ recovers each $P_{ab}$.
+
+\Needspace{7\baselineskip}
+For the last row, with indices starting at zero, write
+$D'=1-X_{10}=1/g$ in Proposition~\ref{prop:three-by-three}.
+Then
+\[
+     x=-X_{12}/D',\qquad y=-X_{20}/D',\qquad
+     z=(X_{10}-X_{22})/D'.
+\]
+Thus both three-parameter counts are exact by
+Lemma~\ref{lem:dimension}.
+
+\Needspace{17\baselineskip}
+\section{Formalization}\label{sec:lean}
+
+The accompanying Lean project uses Lean~4.35.0 and fixes mathlib
+in its Lake manifest. Import \code{IrreducibleTensorCenters} and
+open the namespace of the same name. The coordinates have type
+\code{Arr n K}, functions on the product of the finite index sets.
+For a cut, \code{flat} indexes both rows and columns by full words,
+reading only the letters on the appropriate side. Repeating rows
+or columns preserves rank, and retaining one copy of each recovers
+the ordinary flattening when the index sets are nonempty. A
+proposed matrix center can likewise be restricted to the retained
+rows and columns. The rank and support comparisons are
+\code{rank\_compact} and \code{dim\_compact}. The hypothesis
+\code{Irred id S} uses the principal open intersection criterion of
+Lemma~\ref{lem:irred}. The predicate \code{HighRank S} quantifies
+over a cut and an element of \code{diffSpan K S}.
+
+The predicate \code{IsFour} uses the coordinate readings in
+Lemma~\ref{lem:grid} and a determinant similitude on the second
+pair. The theorem \code{four\_reconstruct} gives the actual
+inclusion in a translate of the image of the model under
+\code{FourChart.insertAxes}. Its four active matrices have
+independent columns and its remaining vectors are nonzero.
+The definition \code{familyDim} uses the Krull dimension of the
+coordinate ring of polynomial functions on the given points.
+The predicate \code{PlacedDimensions} records both entries of a
+row of the dimension table for one and the same family after
+embedding the factors, inserting fixed vectors and translating.
+The following declarations are entry points for the main results.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Lean declarations\\
+\midrule
+Proposition~\ref{prop:unique} & \code{center\_unique}\\
+Theorem~\ref{thm:centers} & \code{exceptional}, \code{common\_center}\\
+Theorem~\ref{thm:detect} & \code{center\_iff\_three\_point}, \code{triple\_recover}\\
+Theorem~\ref{thm:recover} & \code{center\_linear\_test}, \code{recover\_single\_cut}\\
+Proposition~\ref{prop:nine} & \code{four\_side\_bound}\\
+Proposition~\ref{prop:low} & \code{lowRank\_maximum}\\
+Theorem~\ref{thm:large-low} & \code{large\_lowRank\_tangent}, \code{lowRank\_boundary}\\
+Theorem~\ref{thm:affine} & \code{affine\_maximum}\\
+Theorem~\ref{thm:four-rigid} & \code{four\_rigid}, \code{four\_reconstruct}\\
+Proposition~\ref{prop:four-converse} & \code{FourChart.transformed\_converse}, \code{IsFour.no\_center}\\
+Proposition~\ref{prop:eight} & \code{FourChart.Eight.eight\_model}\\
+Proposition~\ref{prop:seven} & \code{FourChart.Seven.seven\_obstruction}\\
+Theorem~\ref{thm:equality} & \code{extremal\_coordinate\_types}\\
+Theorem~\ref{thm:dimension} & \code{dimension\_maxima}, \code{dim\_noncentered\_eq}, \code{dim\_centered\_eq}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Project reference\quad
+\url{https://github.com/ixixi/irreducible-tensor-centers}
+
+\paragraph{Acknowledgments and use of AI.}
+The proofs use the Lean theorem prover and the mathlib library.
+OpenAI Codex contributed to proof development, Lean formalization,
+literature checks, manuscript drafting, review and typesetting
+checks. An external review generated by a language model proposed
+extensions and proof strategies that informed this revision.
+
+\Needspace{15\baselineskip}
+\begin{thebibliography}{9}
+\bibitem{CR}
+I. Coskun and E. Riedl, \emph{Morin's Theorem on linear spaces},
+\href{https://arxiv.org/abs/2612.12027v1}{arXiv:2612.12027v1}, 2026.
+
+\bibitem{LM}
+J.~M. Landsberg and L. Manivel,
+\emph{On the ideals of secant varieties of Segre varieties},
+\href{https://arxiv.org/abs/math/0311388v1}{arXiv:math/0311388v1}, 2003.
+
+\bibitem{Meshulam}
+R. Meshulam, \emph{On the maximal rank in a subspace of matrices},
+Quart. J. Math. Oxford Ser. (2) \textbf{36} (1985), 225--229.
+\href{https://doi.org/10.1093/qmath/36.2.225}{doi:10.1093/qmath/36.2.225}.
+
+\bibitem{Tests}
+Y. Odagiri, \emph{Testing All Tensor Flattenings for Rank at Most
+Two with Logarithmically Many Cuts}, preprint, v1.0.0, 2026.
+\href{https://doi.org/10.5281/zenodo.25648240}{doi:10.5281/zenodo.25648240}.
+
+\bibitem{Block}
+Y. Odagiri, \emph{Sharp Occupancy Bounds for Permutation Arrays and
+Tensor Families with a Common Block}, preprint, 26 December 2026.
+\href{https://doi.org/10.5281/zenodo.25648259}{doi:10.5281/zenodo.25648259}.
+
+\bibitem{Raicu}
+C. Raicu, \emph{Secant varieties of Segre--Veronese varieties},
+\href{https://arxiv.org/abs/1011.5867v2}{arXiv:1011.5867v2}, 2011.
+\end{thebibliography}
+\end{document}
