@@ -125,6 +125,6 @@ To use the same build timestamp as the bundled PDF, run the following
 from the `paper` directory.
 
 ```sh
-export SOURCE_DATE_EPOCH=1798549200 FORCE_SOURCE_DATE=1
+export SOURCE_DATE_EPOCH=1798552800 FORCE_SOURCE_DATE=1
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
