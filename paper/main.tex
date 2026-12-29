@@ -7,7 +7,7 @@
 \usepackage[colorlinks,allcolors=ink]{hyperref}
 
 \newcommand{\PaperTitle}{Common Centers and Extremal Spans of Irreducible Tensor Families}
-\newcommand{\VersionDate}{29 December 2026}
+\newcommand{\VersionDate}{30 December 2026}
 \hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
 \title{\bfseries\fontsize{18.5}{22}\selectfont Common Centers and Extremal Spans\\of Irreducible Tensor Families}
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
@@ -2104,9 +2104,9 @@ not require Zariski density in it.
 \begin{theorem}\label{thm:equality}
 Let $S$ be irreducible. Then $S$ satisfies \eqref{eq:B}, has no
 center and has $h=M$ if and only if at least one of the following
-descriptions holds. We allow translation, a choice of bases in
-each factor, permutation of the axes and fixed nonzero factors on
-unused axes.
+descriptions holds up to translation, changes of basis in each
+factor and permutation of the axes. In cases 2 and 3, each unused
+axis carries a fixed nonzero vector.
 \begin{enumerate}
 \item \emph{Tangent space.} $M=T$ and $S$ spans a Segre tangent
 space $\mathcal T(v)$ affinely.
@@ -2169,8 +2169,8 @@ and have the form $u\otimes P$. In the original small factors
 this means that the slice at letter $a$ of the large factor is
 $u_a A P B\ts$ with $A,B$ the two embeddings, apart from the
 fixed vectors. If $u\ne0$, choose $a$ with $u_a\ne0$. This slice has
-rank $\rk P$, even when $P=0$. All other slices are multiples of
-it, so the rank across the first small factor is $\rk P$.
+the same rank as $P$, even when $P=0$. All other slices are multiples
+of it, so the rank across the first small factor is $\rk P$.
 If every such $P$ were singular, all residuals would be simple.
 
 Conversely, for the three-factor description the difference of
@@ -2309,9 +2309,9 @@ Apply Lemma~\ref{lem:dimension}.
 \end{proof}
 
 \begin{lemma}\label{lem:singular}
-The singular three-by-three matrices form an irreducible set
-of dimension eight. A nonempty subset of this singular locus
-whose pairwise differences are singular has dimension at most seven.
+The set $X$ of singular three-by-three matrices is irreducible
+of dimension eight. A nonempty subset of $X$ whose pairwise
+differences are singular has dimension at most seven.
 \end{lemma}
 \begin{proof}
 Apply Lemma~\ref{lem:rank-cone} and observe that the determinant
