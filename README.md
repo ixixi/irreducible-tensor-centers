@@ -6,12 +6,12 @@ YURI ODAGIRI · Preprint · 30 December 2026
 
 Suppose every pairwise difference $x-y$ in a tensor family $S$ has matrix rank at most two across every flattening. Call this condition (B). It holds whenever a single tensor $D$ makes every $x-D$ simple, with zero allowed. Can the differences tell us whether such a **common center** exists?
 
-For an irreducible family with at least five active factors, the answer comes from looking for **rank three**. Take $W=\operatorname{span}(S-S)$. A cut is detecting if some $w\in W$ has flattening rank at least three on that cut. A factor is active when the columns of its singleton flattenings of $W$ span a space of dimension at least two. Irreducibility is in the Zariski topology on field-valued points.
+For an irreducible family with at least five active factors, the answer comes from looking for **rank three**. Take $W=\mathrm{span}(S-S)$. A cut is detecting if some $w\in W$ has flattening rank at least three on that cut. A factor is active when the columns of its singleton flattenings of $W$ span a space of dimension at least two. Irreducibility is in the Zariski topology on field-valued points.
 
 For an irreducible family satisfying (B) with at least five active factors, a center exists exactly when there is a detecting cut. Fix any cut $A$ with at least two active factors on each side and any scalar $\lambda\ne0,1$. An equivalent test is to find three points of $S$ with
 
 $$
-\operatorname{rank} F_A\bigl((x_1-x_2)-\lambda(x_3-x_2)\bigr)\ge3,
+\mathrm{rank}\bigl(F_A((x_1-x_2)-\lambda(x_3-x_2))\bigr)\ge3,
 $$
 
 where $F_A$ is the flattening. A single failed triple is inconclusive. Already with three active factors, any center of an irreducible family is unique and a general triple recovers it by linear equations on any one active singleton cut.
