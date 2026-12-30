@@ -4,59 +4,35 @@ YURI ODAGIRI · Preprint · 30 December 2026
 
 [Paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
 
-When can one translate a tensor family into the cone of simple tensors?
-Condition (B) requires every pairwise difference to have matrix rank
-at most two across every cut.
+Suppose every pairwise difference $x-y$ in a tensor family $S$ has matrix rank at most two across every flattening. Call this condition (B). It holds whenever a single tensor $D$ makes every $x-D$ simple, with zero allowed. Can the differences tell us whether such a **common center** exists?
 
-Write `W` for the span of the differences. A cut is detecting if some
-member of `W` has rank at least three on that cut. A factor is active
-when the columns of the singleton flattenings of `W` span a space of
-dimension at least two. Irreducibility refers to the Zariski topology
-on field-valued points.
+For an irreducible family with at least five active factors, the answer comes from looking for **rank three**. Take $W=\operatorname{span}(S-S)$. A cut is detecting if some $w\in W$ has flattening rank at least three on that cut. A factor is active when the columns of its singleton flattenings of $W$ span a space of dimension at least two. Irreducibility is in the Zariski topology on field-valued points.
 
-For an irreducible family satisfying (B) with at least five active
-factors, a center exists exactly when some cut is detecting. In that
-case a general triple recovers the unique center. A single failed
-triple does not rule out a center.
+For an irreducible family satisfying (B) with at least five active factors, a center exists exactly when there is a detecting cut. Fix any cut $A$ with at least two active factors on each side and any scalar $\lambda\ne0,1$. An equivalent test is to find three points of $S$ with
 
-Suppose an irreducible family satisfies (B), has a detecting cut and
-has no center. The only possible lists of active support dimensions
-are (3,3), (2,2,m) for m ≥ 3, and (2,2,2,2). Over every infinite field
-these three cases have respective maximum affine span dimensions
-9, 4m and 9.
+$$
+\operatorname{rank} F_A\bigl((x_1-x_2)-\lambda(x_3-x_2)\bigr)\ge3,
+$$
 
-For any irreducible family with at least three active factors there
-is at most one center. When it exists, a general triple determines
-it by linear equations on any one active singleton cut.
+where $F_A$ is the flattening. A single failed triple is inconclusive. Already with three active factors, any center of an irreducible family is unique and a general triple recovers it by linear equations on any one active singleton cut.
 
-For d ≥ 3 factors of dimensions nᵢ ≥ 2, set N = maxᵢ nᵢ and
-T = 1 + Σᵢ(nᵢ − 1). Over every infinite field the following bounds
-are attained.
+**What can happen with fewer factors?** For an irreducible family satisfying (B) with a detecting cut and no center, the only possible lists of active support dimensions are $(3,3)$, $(2,2,m)$ with $m\ge3$, and $(2,2,2,2)$. Over every infinite field the respective maximum affine span dimensions are $9,4m,9$.
+
+Over an infinite field, in four binary factors the quadratic model has dimension **three** and spans an affine space of dimension **nine**. Among irreducible families satisfying (B) without a center, this span is maximal. The largest dimension of the Zariski closure is **eight**, attained by a full block on three binary factors.
+
+For $d\ge3$ factors of dimensions $n_i\ge2$, put $N=\max_i n_i$ and $T=1+\sum_i(n_i-1)$. Over every infinite field the maxima are as follows.
 
 | Quantity maximized | Assumptions | Maximum |
 | --- | --- | --- |
-| Affine span dimension | Irreducible, (B), no center | max(T, 4N, 9 · 1{d ≥ 4}) |
-| Krull dimension of the coordinate ring | Irreducible, (B), with or without the restriction of having no center | max(T, 2N, 8) |
-| Dimension of a linear subspace | Every member has rank at most two on every cut | max(T, 2N, 8) |
+| Affine span dimension | Irreducible, (B), no center | $\max(T,4N,9\mathbf{1}_{d\ge4})$ |
+| Krull dimension of the coordinate ring | Irreducible, (B), with or without the restriction of having no center | $\max(T,2N,8)$ |
+| Dimension of a linear subspace | Every member has rank at most two on every cut | $\max(T,2N,8)$ |
 
-The affine and linear upper bounds hold over any field. The linear
-maximum is attained even over a finite field. We classify equality
-for the affine span, including ties. For the coordinate ring, equality
-without a center forces the Zariski closure to be an affine subspace.
-With a center, equality requires the maximum to equal T and the closure
-to be the entire translated cone of simple tensors.
+The affine and linear upper bounds hold over any field. The linear maximum is attained even over a finite field. We classify equality for the affine span, including ties. For the coordinate ring, equality without a center forces the Zariski closure to be an affine subspace. With a center, equality requires the maximum to equal $T$ and the closure to be the entire translated cone of simple tensors.
 
-Over any field, every subfamily of the four-factor model satisfies (B), including
-after embedding its factors, adjoining fixed factors and translating.
-Over an infinite field, any such subfamily with affine span dimension
-nine has no center. Neither conclusion requires irreducibility.
+Over any field, every subfamily of the four-factor model satisfies (B), including after embedding its factors, adjoining fixed factors and translating. Over an infinite field, any such subfamily with affine span dimension nine has no center. Neither conclusion requires irreducibility.
 
-In the four-active-factor case with a detecting cut and no center,
-an irreducible family satisfying (B) with affine span dimension at
-least eight lies in the quadratic model after the allowed changes
-of coordinates. Over an infinite field the seven-dimensional example
-avoids the model under every permutation, change of bases and
-translation.
+In the four-active-factor case with a detecting cut and no center, an irreducible family satisfying (B) with affine span dimension at least eight lies in the quadratic model after the allowed changes of coordinates. Over an infinite field the seven-dimensional example avoids the model under every permutation, change of bases and translation.
 
 ## Lean verification
 
