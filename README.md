@@ -36,6 +36,11 @@ In the four-active-factor case with a detecting cut and no center, an irreducibl
 
 ## Lean verification
 
+The Lean 4 proofs of the center criterion and the sharp dimension
+bounds assume no unproved external theorem. Their transitive axiom
+dependencies are limited to the standard axioms `propext`,
+`Classical.choice` and `Quot.sound`.
+
 The project uses Lean 4.35.0 and the mathlib revision recorded in
 [lake-manifest.json](lake-manifest.json). From this directory, run
 
