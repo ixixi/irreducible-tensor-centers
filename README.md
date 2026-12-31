@@ -4,6 +4,8 @@ YURI ODAGIRI · Preprint · 30 December 2026
 
 [Paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
 
+**Lean 4 formalization.** Every theorem, lemma, proposition and corollary in this paper has a Lean proof under its stated hypotheses. None requires an unproved external theorem. The [transitive axiom dependencies](checks/Verify.lean) are limited to the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
 Suppose every pairwise difference $x-y$ in a tensor family $S$ has matrix rank at most two across every flattening. Call this condition (B). It holds whenever a single tensor $D$ makes every $x-D$ simple, with zero allowed. Can the differences tell us whether such a **common center** exists?
 
 For an irreducible family with at least five active factors, the answer comes from looking for **rank three**. Take $W=\mathrm{span}(S-S)$. A cut is detecting if some $w\in W$ has flattening rank at least three on that cut. A factor is active when the columns of its singleton flattenings of $W$ span a space of dimension at least two. Irreducibility is in the Zariski topology on field-valued points.
@@ -35,11 +37,6 @@ Over any field, every subfamily of the four-factor model satisfies (B), includin
 In the four-active-factor case with a detecting cut and no center, an irreducible family satisfying (B) with affine span dimension at least eight lies in the quadratic model after the allowed changes of coordinates. Over an infinite field the seven-dimensional example avoids the model under every permutation, change of bases and translation.
 
 ## Lean verification
-
-The Lean 4 proofs of the center criterion and the sharp dimension
-bounds assume no unproved external theorem. Their transitive axiom
-dependencies are limited to the standard axioms `propext`,
-`Classical.choice` and `Quot.sound`.
 
 The project uses Lean 4.35.0 and the mathlib revision recorded in
 [lake-manifest.json](lake-manifest.json). From this directory, run
