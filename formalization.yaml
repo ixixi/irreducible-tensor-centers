@@ -1,0 +1,194 @@
+version: v0.4
+project:
+  name: Common Centers and Extremal Spans of Irreducible Tensor Families
+  description: >-
+    Let S be a nonempty Zariski irreducible family of tensors over a field.
+    Suppose every pairwise difference has matrix rank at most two on every
+    flattening. When can one translation make all members simple, allowing
+    zero? Call an axis active if the columns of the singleton flattenings
+    of the differences span at least two dimensions. With at least five
+    active axes a center exists exactly when some linear combination of
+    differences reaches rank at least three on some cut. The center is then
+    unique. A three-point test works on any cut for which each side
+    has at least two active axes or support dimension at least three. Over any
+    infinite field, consider irreducible families with the pairwise rank
+    bound on d ≥ 3 factors of dimensions nᵢ ≥ 2. Put N = max nᵢ and
+    T = 1 + Σ(nᵢ − 1). Among such families without a center, the largest
+    affine dimension is max(T, 4N) for d = 3 and max(T, 4N, 9) for d ≥ 4.
+    The largest dimension of the Zariski closure is max(T, 2N, 8), even
+    if we allow families with a center. In four binary factors the two
+    maxima are nine and eight. The development also classifies families
+    attaining the bounds and describes the exceptional formats in which
+    rank three can occur without a center.
+  authors: [YURI ODAGIRI]
+  responsible_maintainers: [YURI ODAGIRI]
+  license: Apache-2.0
+classification:
+  arxiv: [math.AG, math.RA]
+  msc2020: [14N07, 15A69, 14M12]
+sources:
+  - title: Common Centers and Extremal Spans of Irreducible Tensor Families
+    authors: [YURI ODAGIRI]
+    type: paper
+    id: https://doi.org/10.5281/zenodo.25764463
+    location: Theorems 1.1, 1.2, 1.3 and 5.2
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      The paper and formalization were developed together. The paper in
+      this repository corresponds to the DOI above. The disclosure at
+      https://hexagonmath.org/abs/2612.11468v1 describes the role of AI.
+  - title: On the maximal rank in a subspace of matrices
+    authors: [R. Meshulam]
+    type: paper
+    id: https://doi.org/10.1093/qmath/36.2.225
+    location: Theorem 1
+    relationship: adapts
+    note: >-
+      The proof uses leading positions to bound rank and chooses one
+      order that works on all tensor cuts.
+  - title: Morin's Theorem on linear spaces
+    authors: [I. Coskun, E. Riedl]
+    type: paper
+    id: https://arxiv.org/abs/2612.12027v1
+    location: Theorems 4.1 and 5.1
+    relationship: background
+    note: >-
+      The complex incidence problem for one cut provides context. The
+      proof treats the affine matrix problem directly over arbitrary fields.
+  - title: Testing All Tensor Flattenings for Rank at Most Two with Logarithmically Many Cuts
+    authors: [YURI ODAGIRI]
+    type: paper
+    id: https://doi.org/10.5281/zenodo.25648240
+    location: Theorem 1.1 and Lemma 2.1
+    relationship: background
+    note: >-
+      This work characterizes lists of cuts that test the condition on
+      an individual tensor. Here we impose it on every difference.
+related_formalizations:
+  - id: https://github.com/ixixi/irreducible-tensor-centers/tree/51197b7234b6f6761f5b5b6e7de9b3162b9dbf5f
+    relationship: builds-on
+    note: >-
+      This revision contains the proofs and the paper. The present revision
+      adds the five comparison statements and their proofs.
+  - id: https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679
+    relationship: builds-on
+    note: >-
+      Uses matrix rank, multivariate polynomial rings and Krull dimension.
+status:
+  scope: >-
+    The five selected results address detection, uniqueness and sharp
+    dimensions. Counts refer to their proofs and definitions. The five
+    deliberate placeholders in PalomarC3a.Challenge are excluded. Section 1
+    of the paper discusses related work. Overall priority remains unknown.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: PalomarC3a.center_criterion
+      file: PalomarC3a/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarC3a.three_point_test
+      file: PalomarC3a/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarC3a.affine_upper
+      file: PalomarC3a/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarC3a.affine_maximum
+      file: PalomarC3a/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: PalomarC3a.closure_maxima
+      file: PalomarC3a/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6]
+      tool_setup: >-
+        Lean 4.35.0, Lake and mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679.
+        GPT-6 prepared the comparison files. The paper credits OpenAI
+        Codex for the original development.
+    - method: other
+      framework: External language model
+      tool_setup: >-
+        Review of earlier drafts, including proposed extensions and proof
+        strategies. The archived account does not specify a model version.
+  notes: >-
+    YURI ODAGIRI directed the project. AI systems generated most of the
+    work. Codex agents contributed to proofs, Lean formalization,
+    literature checks, manuscript drafting, review and typesetting checks.
+    The external review informed the revision.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    Only AI agents reviewed the Lean code. The human contributor checked
+    and understood some parts of the work. The reviews of the paper and
+    the main development preceded preparation of the comparison files.
+fidelity:
+  divergences: >-
+    Flattenings use full indices on each side, repeating rows and columns.
+    Rank is unchanged. A tensor is simple when all these ranks are at most
+    one. Irreducibility is tested by principal opens on K-points. The two
+    extrema use the dimension of the span of differences and the Krull
+    dimension of the coordinate ring, respectively. The comparison omits
+    the list of exceptional formats in Theorem 1.1, the equality criteria
+    in Theorem 1.3, and the recovery and genericity claims in Theorem 5.2.
+acknowledgements: >-
+  The proofs use Lean and mathlib. The paper and its LaTeX source are
+  available under CC BY 4.0.
+alignment:
+  namespace: PalomarC3a
+  statements:
+    - source: Theorems 1.1 and 5.2, existence and uniqueness
+      lean: PalomarC3a.center_criterion
+      module: PalomarC3a.Solution
+      status: proved
+      note: >-
+        For irreducible S satisfying (B) with at least five active axes,
+        a center exists if and only if some flattening of a vector in the
+        span of differences has rank at least three. Any center is unique.
+    - source: Theorem 5.2, three-point equivalence
+      lean: PalomarC3a.three_point_test
+      module: PalomarC3a.Solution
+      status: proved
+      note: >-
+        Under the same hypotheses fix a cut for which each side has at
+        least two active axes or support dimension at least three. For
+        every a distinct from zero and one, a center exists exactly when
+        (x − y) − a(z − y) has rank at least three across that cut for
+        some x, y and z in S.
+    - source: Upper bound after Theorem 1.2
+      lean: PalomarC3a.affine_upper
+      module: PalomarC3a.Solution
+      status: proved
+      note: >-
+        Over any field with every factor of dimension at least two,
+        the stated affine bound holds for irreducible families satisfying
+        (B) without a center. No lower bound on the number of factors is
+        used for this inequality.
+    - source: Theorem 1.2
+      lean: PalomarC3a.affine_maximum
+      module: PalomarC3a.Solution
+      status: proved
+      note: >-
+        For d ≥ 3, nᵢ ≥ 2 and K infinite, the upper bound is attained.
+    - source: Theorem 1.3, maxima
+      lean: PalomarC3a.closure_maxima
+      module: PalomarC3a.Solution
+      status: proved
+      note: >-
+        For d ≥ 3, nᵢ ≥ 2 and K infinite, the largest closure dimension
+        for irreducible families satisfying (B) is max(T, 2N, 8).
+        The same maximum is attained when the family has no center.

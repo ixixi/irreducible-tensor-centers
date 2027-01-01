@@ -1,0 +1,16 @@
+{
+  "challenge_module": "PalomarC3a.Challenge",
+  "solution_module": "PalomarC3a.Solution",
+  "theorem_names": [
+    "PalomarC3a.center_criterion",
+    "PalomarC3a.three_point_test",
+    "PalomarC3a.affine_upper",
+    "PalomarC3a.affine_maximum",
+    "PalomarC3a.closure_maxima"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

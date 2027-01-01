@@ -36,6 +36,29 @@ Over any field, every subfamily of the four-factor model satisfies (B), includin
 
 In the four-active-factor case with a detecting cut and no center, an irreducible family satisfying (B) with affine span dimension at least eight lies in the quadratic model after the allowed changes of coordinates. Over an infinite field the seven-dimensional example avoids the model under every permutation, change of bases and translation.
 
+## Palomar comparison
+
+The [Challenge](PalomarC3a/Challenge.lean) starts from coordinate arrays over a field and imports only mathlib modules. The [Solution](PalomarC3a/Solution.lean) proves the five statements in [comparator.json](comparator.json) using the library in this repository. The [formalization record](formalization.yaml) lists the sources, scope and roles of AI systems.
+
+| Declaration in `PalomarC3a` | Result in the paper | Proof in the library |
+| --- | --- | --- |
+| `center_criterion` | With at least five active axes, a center exists exactly when a direction has rank at least three on some cut. It is then unique (Theorems 1.1 and 5.2). | [`common_center`](IrreducibleTensorCenters/Exception.lean), [`center_iff_highRank`](IrreducibleTensorCenters/CenterFrame.lean) |
+| `three_point_test` | Under the same assumptions, test any eligible cut and any scalar outside $\lbrace 0,1\rbrace$ using three points (Theorem 5.2). | [`center_iff_three_point`](IrreducibleTensorCenters/CenterFrame.lean) |
+| `affine_upper` | The affine dimension bound without a center holds over any field (after Theorem 1.2). | [`affine_upper`](IrreducibleTensorCenters/Upper.lean) |
+| `affine_maximum` | The sharp affine dimension bound without a center over every infinite field (Theorem 1.2). | [`affine_maximum`](IrreducibleTensorCenters/Maximum.lean) |
+| `closure_maxima` | The two sharp bounds on the Krull dimension of the coordinate ring over every infinite field (Theorem 1.3). | [`dimension_maxima`](IrreducibleTensorCenters/Dimension.lean) |
+
+All five results concern irreducible families satisfying (B). For the dimension bounds each factor has dimension at least two, and attainment assumes at least three factors. In the Challenge, a cut is eligible when each side contains at least two active axes or has support dimension at least three. The repeated rows and columns in `flatten` let every cut use the same index type. The Solution proves that irreducibility tested by multivariate polynomials agrees with the library's test by polynomial functions.
+
+The comparison omits the exceptional formats in Theorem 1.1, the recovery and genericity conclusions in Theorem 5.2, and the classifications of equality cases. The full library and paper are unchanged from the [paper release](https://github.com/ixixi/irreducible-tensor-centers/tree/51197b7234b6f6761f5b5b6e7de9b3162b9dbf5f). Only the five statements in the Challenge contain deliberate proof placeholders.
+
+To build both comparison modules and compare the statements, run
+
+```sh
+lake build PalomarC3a.Challenge PalomarC3a.Solution
+lake comparator --config=comparator.json
+```
+
 ## Lean verification
 
 The project uses Lean 4.35.0 and the mathlib revision recorded in
@@ -106,3 +129,7 @@ from the `paper` directory.
 export SOURCE_DATE_EPOCH=1798560000 FORCE_SOURCE_DATE=1
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
+
+## Licenses
+
+The original code in this project is available under the [Apache License 2.0](LICENSE). Lean, mathlib and their dependencies retain their own licenses. The [paper](https://doi.org/10.5281/zenodo.25764463) and its LaTeX source are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

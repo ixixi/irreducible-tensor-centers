@@ -1,0 +1,32 @@
+name: C3a centers-10 Palomar preflight
+run-name: C3a centers-10 full check at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - palomar/centers-10
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    if: >-
+      github.repository == 'ixixi/irreducible-tensor-centers' &&
+      github.ref == 'refs/heads/palomar/centers-10' &&
+      github.event_name == 'push' &&
+      github.event.deleted == false &&
+      github.event.forced == false &&
+      github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha &&
+      (github.event.head_commit.message == 'C3a centers-10 [palomar-full]' ||
+       github.event.head_commit.message == fromJSON('"C3a centers-10 [palomar-full]\n"'))
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: p76346111b01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
